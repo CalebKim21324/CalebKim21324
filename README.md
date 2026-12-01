@@ -2,7 +2,7 @@
 
 **Software engineer** · B.S. Computer Science & Engineering, **The Ohio State University** (December 2026) · Columbus, OH
 
-I build full-stack products and AI-powered tools end to end, from database schema and auth to the details of the interface. Lately: agentic systems with the Claude API, and polished Next.js apps I use every day. Two-time hackathon winner.
+I build full-stack products and AI-powered tools end to end, from database schema and auth to the details of the interface. Lately: agentic systems with the Claude API, and polished Next.js apps I use every day. 
 
 **Open to full-time software engineering roles.**
 
