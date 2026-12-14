@@ -160,20 +160,18 @@ TOOLKIT = [
     ("AI &amp; AGENTS", True, [
         ("Claude Code", "claude", "#D97757"), ("Claude API", "claude", "#D97757"),
         ("Multi-agent", "agents", None), ("RAG", "rag", None), ("Gemini API", "googlegemini", "#8E75B2")]),
-    ("WORKFLOW|&amp; CLOUD", False, [
+    # One grid, logos only: languages, then frameworks and data, then workflow and cloud.
+    ("STACK", False, [
+        ("TypeScript", "typescript", "#3178C6"), ("Python", "python", "#3776AB"),
+        ("JavaScript", "javascript", "#F7DF1E"), ("Java", "java", "#ED8B00"), ("C", "c", "#A8B9CC"),
+        ("C++", "cplusplus", "#00599C"), ("SQL", "sql", "#336791"),
+        ("React", "react", "#61DAFB"), ("Next.js", "nextdotjs", "#000000"), ("Node.js", "nodedotjs", "#5FA04E"),
+        ("Flask", "flask", "#3BABC3"), ("Tailwind CSS", "tailwindcss", "#06B6D4"),
+        ("Supabase", "supabase", "#3FCF8E"), ("PostgreSQL", "postgresql", "#4169E1"),
+        ("DuckDB", "duckdb", "#FFF000"), ("PyTorch", "pytorch", "#EE4C2C"),
         ("Git", "git", "#F03C2E"), ("GitHub", "github", "#181717"), ("GitLab", "gitlab", "#FC6D26"),
         ("AWS", "amazonwebservices", "#FF9900"), ("Vercel", "vercel", "#000000"), ("pytest", "pytest", "#0A9EDC"),
         ("VS Code", "visualstudiocode", "#007ACC")]),
-    ("LANGUAGES", False, [
-        ("TypeScript", "typescript", "#3178C6"), ("Python", "python", "#3776AB"),
-        ("JavaScript", "javascript", "#F7DF1E"), ("Java", "java", "#ED8B00"), ("C", "c", "#A8B9CC"),
-        ("C++", "cplusplus", "#00599C"), ("SQL", "sql", "#336791")]),
-    ("FRAMEWORKS", False, [
-        ("React", "react", "#61DAFB"), ("Next.js", "nextdotjs", "#000000"),
-        ("Node.js", "nodedotjs", "#5FA04E"), ("Flask", "flask", "#3BABC3"), ("Tailwind CSS", "tailwindcss", "#06B6D4")]),
-    ("DATA &amp; ML", False, [
-        ("Supabase", "supabase", "#3FCF8E"), ("PostgreSQL", "postgresql", "#4169E1"), ("DuckDB", "duckdb", "#FFF000"),
-        ("PyTorch", "pytorch", "#EE4C2C")]),
 ]
 
 
@@ -217,7 +215,7 @@ def toolkit(t):
         x, row_y = x0, y
         for k, (caption, icon, colour) in enumerate(tools):
             if x + tile > x1:
-                x, row_y = x0, row_y + tile + 40
+                x, row_y = x0, row_y + tile + (40 if hot else 16)
             delay = 0.2 + 0.1 * gi + 0.035 * k
             ink = t["accent"] if colour is None else readable(colour, t)
             frame = (f'fill="{t["accent"]}" fill-opacity="0.08" stroke="{t["accent"]}" stroke-opacity="0.5"' if hot

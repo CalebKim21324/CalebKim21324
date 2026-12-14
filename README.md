@@ -19,7 +19,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/toolkit-dark.svg">
-  <img alt="Toolkit. AI and agents: Claude Code, Claude API, multi-agent workflows, RAG, Gemini API. Workflow and cloud: Git, GitHub, GitLab, AWS, Vercel, pytest, VS Code. Languages: TypeScript, Python, JavaScript, Java, C, C++, SQL. Frameworks: React and React Native, Next.js, Node.js, Flask, Tailwind CSS. Data and ML: Supabase, PostgreSQL, DuckDB, PyTorch." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/toolkit-light.svg" width="100%">
+  <img alt="Toolkit. AI and agents: Claude Code, Claude API, multi-agent workflows, RAG, Gemini API. Stack: TypeScript, Python, JavaScript, Java, C, C++, SQL, React and React Native, Next.js, Node.js, Flask, Tailwind CSS, Supabase, PostgreSQL, DuckDB, PyTorch, Git, GitHub, GitLab, AWS, Vercel, pytest, VS Code." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/toolkit-light.svg" width="100%">
 </picture>
 
 ### Projects
