@@ -195,23 +195,23 @@ def readable(hex_colour, t):
 
 def toolkit(t):
     w, pad = 1200, 56
-    tile, logo, pitch = 60, 30, 88
-    x0, x1 = 270, w - pad           # tiles wrap inside this band; group labels sit left of it
+    tile, logo, pitch = 76, 40, 110   # pitch leaves room for a 12-character caption
+    x0, x1 = pad, w - pad             # each group's label sits above its row of tiles
     css = """
 .twinkle { animation: twinkle 2.8s ease-in-out infinite; }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
 """
-    y, parts = 140, []
+    y, parts = 158, []
     for gi, (label, hot, tools) in enumerate(TOOLKIT):
         if gi:
-            parts.append(f'<line x1="{pad}" y1="{y - 22}" x2="{w - pad}" y2="{y - 22}" stroke="{t["border"]}"/>')
-        parts.append(f'<text class="rise" style="animation-delay:{0.15 + 0.12 * gi:.2f}s" x="{pad}" y="{y + 35}" '
-                     f'font-family="{MONO}" font-size="14" letter-spacing="2.5" '
+            parts.append(f'<line x1="{pad}" y1="{y - 34}" x2="{w - pad}" y2="{y - 34}" stroke="{t["border"]}"/>')
+        parts.append(f'<text class="rise" style="animation-delay:{0.15 + 0.12 * gi:.2f}s" x="{pad}" y="{y}" '
+                     f'font-family="{MONO}" font-size="18" letter-spacing="3" '
                      f'fill="{t["accent"] if hot else t["muted"]}">{label}</text>')
-        x, row_y = x0, y
+        x, row_y = x0, y + 22
         for k, (caption, icon, colour) in enumerate(tools):
             if x + tile > x1:
-                x, row_y = x0, row_y + tile + 46
+                x, row_y = x0, row_y + tile + 54
             delay = 0.2 + 0.12 * gi + 0.035 * k
             ink = t["accent"] if colour is None else readable(colour, t)
             frame = (f'fill="{t["accent"]}" fill-opacity="0.08" stroke="{t["accent"]}" stroke-opacity="0.5"' if hot
@@ -224,21 +224,22 @@ def toolkit(t):
             else:
                 mark = (f'<svg x="{ix}" y="{iy}" width="{logo}" height="{logo}" viewBox="0 0 24 24">'
                         f'<path fill="{ink}" d="{logo_path(icon)}"/></svg>')
-            star = (f'<text class="twinkle" style="animation-delay:{0.4 * k:.1f}s" x="{x + tile - 9}" y="{row_y + 15}" '
-                    f'text-anchor="middle" font-family="{SANS}" font-size="11" fill="{t["accent"]}">&#10022;</text>'
+            star = (f'<text class="twinkle" style="animation-delay:{0.4 * k:.1f}s" x="{x + tile - 11}" y="{row_y + 19}" '
+                    f'text-anchor="middle" font-family="{SANS}" font-size="13" fill="{t["accent"]}">&#10022;</text>'
                     if hot else "")
             parts.append(
                 f'<g class="rise" style="animation-delay:{delay:.2f}s">'
-                f'<rect x="{x}" y="{row_y}" width="{tile}" height="{tile}" rx="14" {frame}/>{mark}{star}'
-                f'<text x="{x + tile / 2}" y="{row_y + tile + 22}" text-anchor="middle" font-family="{MONO}" '
-                f'font-size="11.5" fill="{t["accent"] if hot else t["muted"]}">{caption}</text></g>')
+                f'<rect x="{x}" y="{row_y}" width="{tile}" height="{tile}" rx="18" {frame}/>{mark}{star}'
+                f'<text x="{x + tile / 2}" y="{row_y + tile + 27}" text-anchor="middle" font-family="{SANS}" '
+                f'font-size="16" font-weight="500" fill="{t["accent"] if hot else t["text"]}" '
+                f'fill-opacity="{1 if hot else 0.85}">{caption}</text></g>')
             x += pitch
-        y = row_y + tile + 22 + 48
-    h = y - 14
+        y = row_y + tile + 27 + 78
+    h = y - 40
     head = f"""
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16" fill="{t['bg']}" stroke="{t['border']}"/>
-<text class="rise" x="{pad}" y="64" font-family="{MONO}" font-size="15" letter-spacing="4" fill="{t['accent']}">TOOLKIT</text>
-<text class="rise" style="animation-delay:.08s" x="{pad - 2}" y="104" font-family="{SERIF}" font-size="34" font-weight="700" fill="{t['text']}">How I build<tspan fill="{t['accent']}">.</tspan></text>
+<text class="rise" x="{pad}" y="62" font-family="{MONO}" font-size="16" letter-spacing="4" fill="{t['accent']}">TOOLKIT</text>
+<text class="rise" style="animation-delay:.08s" x="{pad - 2}" y="108" font-family="{SERIF}" font-size="40" font-weight="700" fill="{t['text']}">How I build<tspan fill="{t['accent']}">.</tspan></text>
 """
 
     def spoken(label):
