@@ -92,8 +92,8 @@ def hero(t):
   <circle cx="88" cy="72" r="5.5" fill="{t['green']}"/>
   <text x="106" y="77.5" font-family="{MONO}" font-size="16" fill="{t['muted']}">Open to full-time software engineering roles</text>
 </g>
-<text class="rise" style="animation-delay:.2s" x="64" y="146" font-family="{MONO}" font-size="18" letter-spacing="4" fill="{t['accent']}">HI, I&#8217;M CALEB KIM</text>
-<text class="rise" style="animation-delay:.32s" x="60" y="214" font-family="{SERIF}" font-size="70" font-weight="700" fill="{t['text']}">Software Engineer<tspan fill="{t['accent']}">.</tspan></text>
+<text class="rise" style="animation-delay:.2s" x="64" y="142" font-family="{MONO}" font-size="18" letter-spacing="4" fill="{t['accent']}">SOFTWARE ENGINEER</text>
+<text class="rise" style="animation-delay:.32s" x="58" y="222" font-family="{SERIF}" font-size="88" font-weight="700" fill="{t['text']}">Caleb Kim<tspan fill="{t['accent']}">.</tspan></text>
 <text class="rise" style="animation-delay:.45s" x="64" y="262" font-family="{SANS}" font-size="23" fill="{t['muted']}">Computer Science &amp; Engineering · The Ohio State University</text>
 <text class="rise" style="animation-delay:.55s" x="64" y="298" font-family="{MONO}" font-size="18" fill="{t['muted']}" fill-opacity=".8">B.S. Dec 2026 · Columbus, OH · kimcaleb.com</text>
 

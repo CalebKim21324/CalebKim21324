@@ -25,8 +25,8 @@
   <circle cx="88" cy="72" r="5.5" fill="#22c55e"/>
   <text x="106" y="77.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#a1a1aa">Open to full-time software engineering roles</text>
 </g>
-<text class="rise" style="animation-delay:.2s" x="64" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" letter-spacing="4" fill="#f59e0b">HI, I&#8217;M CALEB KIM</text>
-<text class="rise" style="animation-delay:.32s" x="60" y="214" font-family="Georgia, 'Times New Roman', serif" font-size="70" font-weight="700" fill="#f4f4f5">Software Engineer<tspan fill="#f59e0b">.</tspan></text>
+<text class="rise" style="animation-delay:.2s" x="64" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" letter-spacing="4" fill="#f59e0b">SOFTWARE ENGINEER</text>
+<text class="rise" style="animation-delay:.32s" x="58" y="222" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="700" fill="#f4f4f5">Caleb Kim<tspan fill="#f59e0b">.</tspan></text>
 <text class="rise" style="animation-delay:.45s" x="64" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#a1a1aa">Computer Science &amp; Engineering · The Ohio State University</text>
 <text class="rise" style="animation-delay:.55s" x="64" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#a1a1aa" fill-opacity=".8">B.S. Dec 2026 · Columbus, OH · kimcaleb.com</text>
 
