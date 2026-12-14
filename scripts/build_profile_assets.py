@@ -118,7 +118,7 @@ STATS = [
 
 
 def stats(t):
-    w, h = 1200, 170
+    w, h = 840, 132                   # drawn at GitHub's display width, so text shows at true size
     css = """
 .bar { transform-box: fill-box; transform-origin: center; animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -129,13 +129,13 @@ def stats(t):
         cx, delay = round(col * (i + 0.5)), 0.1 + 0.12 * i
         cols.append(f"""
 <g class="rise" style="animation-delay:{delay:.2f}s">
-  <text x="{cx}" y="72" text-anchor="middle" font-family="{SERIF}" font-size="50" font-weight="700" fill="{t['text']}">{value}</text>
-  <text x="{cx}" y="110" text-anchor="middle" font-family="{MONO}" font-size="15" letter-spacing="2.5" fill="{t['accent']}">{label}</text>
-  <text x="{cx}" y="140" text-anchor="middle" font-family="{SANS}" font-size="18" fill="{t['muted']}">{sub}</text>
+  <text x="{cx}" y="52" text-anchor="middle" font-family="{SERIF}" font-size="36" font-weight="700" fill="{t['text']}">{value}</text>
+  <text x="{cx}" y="84" text-anchor="middle" font-family="{MONO}" font-size="12.5" font-weight="600" letter-spacing="2" fill="{t['accent']}">{label}</text>
+  <text x="{cx}" y="106" text-anchor="middle" font-family="{SANS}" font-size="14" fill="{t['muted']}">{sub}</text>
 </g>
-<rect class="bar" style="animation-delay:{delay + 0.3:.2f}s" x="{cx - 18}" y="86" width="40" height="2.5" rx="1" fill="{t['accent']}"/>""")
-    seps = "".join(f'<line x1="{x}" y1="36" x2="{x}" y2="134" stroke="{t["border"]}"/>' for x in (round(col * k) for k in range(1, len(STATS))))
-    body = (f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16" fill="{t["bg"]}" '
+<rect class="bar" style="animation-delay:{delay + 0.3:.2f}s" x="{cx - 14}" y="63" width="28" height="2" rx="1" fill="{t['accent']}"/>""")
+    seps = "".join(f'<line x1="{x}" y1="28" x2="{x}" y2="104" stroke="{t["border"]}"/>' for x in (round(col * k) for k in range(1, len(STATS))))
+    body = (f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t["bg"]}" '
             f'stroke="{t["border"]}"/>{seps}{"".join(cols)}')
     return svg(w, h, body, css, "Four hackathon wins, three industry roles (two internships and a co-op), "
                "three years teaching CSE at Ohio State.")
@@ -160,15 +160,16 @@ TOOLKIT = [
     ("AI &amp; AGENTS", True, [
         ("Claude Code", "claude", "#D97757"), ("Claude API", "claude", "#D97757"),
         ("Multi-agent", "agents", None), ("RAG", "rag", None), ("Gemini API", "googlegemini", "#8E75B2")]),
-    # One grid, logos only: languages, then frameworks and data, then workflow and cloud.
+    # One grid, logos only, a row each (None starts a new row): languages; frameworks and data;
+    # workflow and cloud.
     ("STACK", False, [
         ("TypeScript", "typescript", "#3178C6"), ("Python", "python", "#3776AB"),
         ("JavaScript", "javascript", "#F7DF1E"), ("Java", "java", "#ED8B00"), ("C", "c", "#A8B9CC"),
-        ("C++", "cplusplus", "#00599C"), ("SQL", "sql", "#336791"),
+        ("C++", "cplusplus", "#00599C"), ("SQL", "sql", "#336791"), None,
         ("React", "react", "#61DAFB"), ("Next.js", "nextdotjs", "#000000"), ("Node.js", "nodedotjs", "#5FA04E"),
         ("Flask", "flask", "#3BABC3"), ("Tailwind CSS", "tailwindcss", "#06B6D4"),
         ("Supabase", "supabase", "#3FCF8E"), ("PostgreSQL", "postgresql", "#4169E1"),
-        ("DuckDB", "duckdb", "#FFF000"), ("PyTorch", "pytorch", "#EE4C2C"),
+        ("DuckDB", "duckdb", "#FFF000"), ("PyTorch", "pytorch", "#EE4C2C"), None,
         ("Git", "git", "#F03C2E"), ("GitHub", "github", "#181717"), ("GitLab", "gitlab", "#FC6D26"),
         ("AWS", "amazonwebservices", "#FF9900"), ("Vercel", "vercel", "#000000"), ("pytest", "pytest", "#0A9EDC"),
         ("VS Code", "visualstudiocode", "#007ACC")]),
@@ -205,7 +206,7 @@ def toolkit(t):
     for gi, (label, hot, tools) in enumerate(TOOLKIT):
         if gi:
             parts.append(f'<line x1="{pad}" y1="{y - 20}" x2="{w - pad}" y2="{y - 20}" stroke="{t["border"]}"/>')
-        pitch = 92 if hot else 72        # only the AI row has captions, so it needs the wider spacing
+        pitch = 92 if hot else 68        # only the AI row has captions, so it needs the wider spacing
         lines = label.split("|")
         ly = y + tile / 2 + 4.5 - (len(lines) - 1) * 9
         spans = "".join(f'<tspan x="{pad}" dy="{0 if i == 0 else 18}">{ln}</tspan>' for i, ln in enumerate(lines))
@@ -213,9 +214,12 @@ def toolkit(t):
                      f'font-family="{MONO}" font-size="13" font-weight="600" letter-spacing="2" '
                      f'fill="{t["accent"] if hot else t["muted"]}">{spans}</text>')
         x, row_y = x0, y
-        for k, (caption, icon, colour) in enumerate(tools):
-            if x + tile > x1:
-                x, row_y = x0, row_y + tile + (40 if hot else 16)
+        for k, item in enumerate(tools):
+            if item is None or x + tile > x1:
+                x, row_y = x0, row_y + tile + (40 if hot else 12)
+                if item is None:
+                    continue
+            caption, icon, colour = item
             delay = 0.2 + 0.1 * gi + 0.035 * k
             ink = t["accent"] if colour is None else readable(colour, t)
             frame = (f'fill="{t["accent"]}" fill-opacity="0.08" stroke="{t["accent"]}" stroke-opacity="0.5"' if hot
@@ -251,7 +255,7 @@ def toolkit(t):
     def spoken(label):
         words = label.replace("|", " ").replace("&amp;", "and").lower().capitalize()
         return words.replace("Ai ", "AI ", 1).replace(" ml", " ML")
-    names = "; ".join(f"{spoken(label)}: {', '.join(c for c, _, _ in tools)}" for label, _, tools in TOOLKIT)
+    names = "; ".join(f"{spoken(label)}: {', '.join(i[0] for i in tools if i)}" for label, _, tools in TOOLKIT)
     return svg(w, h, head + "".join(parts), css, f"Toolkit. {names}.")
 
 

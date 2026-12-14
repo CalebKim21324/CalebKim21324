@@ -12,15 +12,19 @@
   <a href="mailto:calebkim21324@gmail.com"><img src="https://img.shields.io/badge/Email-18181B?style=for-the-badge&logo=gmail&logoColor=F59E0B" alt="Email"/></a>
 </p>
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/stats-dark.svg">
   <img alt="Four hackathon wins, three industry roles (two internships and a co-op), three years teaching CSE at Ohio State." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/stats-light.svg" width="100%">
 </picture>
+</p>
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/toolkit-dark.svg">
   <img alt="Toolkit. AI and agents: Claude Code, Claude API, multi-agent workflows, RAG, Gemini API. Stack: TypeScript, Python, JavaScript, Java, C, C++, SQL, React and React Native, Next.js, Node.js, Flask, Tailwind CSS, Supabase, PostgreSQL, DuckDB, PyTorch, Git, GitHub, GitLab, AWS, Vercel, pytest, VS Code." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/toolkit-light.svg" width="100%">
 </picture>
+</p>
 
 ### Projects
 
