@@ -17,6 +17,11 @@
   <img alt="Four hackathon wins, three industry roles (two internships and a co-op), three years teaching CSE at Ohio State." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/stats-light.svg" width="100%">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/toolkit-dark.svg">
+  <img alt="Toolkit. AI and agents: Claude Code, Claude API, multi-agent workflows, RAG, Gemini API. Workflow and cloud: Git, GitHub, GitLab, AWS, Vercel, pytest, VS Code. Languages: TypeScript, Python, JavaScript, Java, C and C++, SQL. Frameworks and data: React, Next.js, React Native, Node.js, Flask, Tailwind CSS, Supabase, PostgreSQL, DuckDB, PyTorch." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/toolkit-light.svg" width="100%">
+</picture>
+
 ### Projects
 
 | Project | What it is | Built with |
@@ -28,7 +33,3 @@
 | **[Checkpoint](https://devpost.com/software/c-a7g4z0)** 🏆<br><sub>Winner · Lovable Hackathon 2025</sub> | A habit tracker that locks distracting apps until you tap a real-world checkpoint. | React Native · Supabase |
 
 <sub>More at [kimcaleb.com/projects](https://kimcaleb.com/projects).</sub>
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,py,java,cpp,react,nextjs,tailwind,nodejs,flask,supabase,postgres,pytorch,vercel,git&theme=dark&perline=15" alt="TypeScript, JavaScript, Python, Java, C++, React, Next.js, Tailwind CSS, Node.js, Flask, Supabase, PostgreSQL, PyTorch, Vercel, Git"/>
-</p>

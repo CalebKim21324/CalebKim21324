@@ -3,6 +3,7 @@
 Every card is written twice, for GitHub's dark and light themes:
   hero        name, role and availability, with the shapes from kimcaleb.com
   stats       the numbers row
+  toolkit     the tools I build with, AI and workflow first
 
     python scripts/build_profile_assets.py
 """
@@ -140,12 +141,74 @@ def stats(t):
                "three years teaching CSE at Ohio State.")
 
 
+# ── Toolkit ───────────────────────────────────────────────────────────────────
+# (label, highlighted, tools). Highlighted groups get amber pills with a ✦.
+TOOLKIT = [
+    ("AI &amp; AGENTS", True, ["Claude Code", "Claude API", "Multi-agent workflows", "RAG", "Gemini API"]),
+    ("WORKFLOW &amp; CLOUD", False, ["Git", "GitHub", "GitLab", "AWS", "Vercel", "pytest", "VS Code"]),
+    ("LANGUAGES", False, ["TypeScript", "Python", "JavaScript", "Java", "C / C++", "SQL"]),
+    ("FRAMEWORKS &amp; DATA", False, ["React", "Next.js", "React Native", "Node.js", "Flask", "Tailwind CSS",
+                               "Supabase", "PostgreSQL", "DuckDB", "PyTorch"]),
+]
+
+
+def toolkit(t):
+    w, pad = 1200, 56
+    font, char_w = 16, 9.8          # mono: every character is about the same width
+    pill_h, gap, star_w = 36, 10, 20
+    x0, x1 = 270, w - pad           # pills wrap inside this band; group labels sit left of it
+    css = """
+.twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+"""
+    y = 150
+    parts = []
+    for gi, (label, hot, tools) in enumerate(TOOLKIT):
+        delay = 0.15 + 0.12 * gi
+        if gi:
+            parts.append(f'<line x1="{pad}" y1="{y - 22}" x2="{w - pad}" y2="{y - 22}" stroke="{t["border"]}"/>')
+        parts.append(f'<g class="rise" style="animation-delay:{delay:.2f}s">')
+        parts.append(f'<text x="{pad}" y="{y + 23}" font-family="{MONO}" font-size="14" letter-spacing="2.5" '
+                     f'fill="{t["accent"] if hot else t["muted"]}">{label}</text>')
+        x, row_y = x0, y
+        for k, name in enumerate(tools):
+            pw = round(len(name) * char_w + 34 + (star_w if hot else 0))
+            if x + pw > x1:
+                x, row_y = x0, row_y + pill_h + gap
+            fill, stroke, ink = ((t["accent"], t["accent"], t["accent"]) if hot
+                                 else (t["panel"], t["border"], t["text"]))
+            parts.append(f'<rect x="{x}" y="{row_y}" width="{pw}" height="{pill_h}" rx="{pill_h // 2}" '
+                         f'fill="{fill}" fill-opacity="{0.1 if hot else 1}" stroke="{stroke}" '
+                         f'stroke-opacity="{0.45 if hot else 1}"/>')
+            tx = x + pw / 2 + (star_w / 2 if hot else 0)
+            if hot:
+                parts.append(f'<text class="twinkle" style="animation-delay:{0.35 * k:.2f}s" x="{x + 22}" '
+                             f'y="{row_y + 24}" text-anchor="middle" font-family="{SANS}" font-size="14" '
+                             f'fill="{ink}">&#10022;</text>')
+            parts.append(f'<text x="{tx:.0f}" y="{row_y + 23.5}" text-anchor="middle" font-family="{MONO}" '
+                         f'font-size="{font}" fill="{ink}">{name}</text>')
+            x += pw + gap
+        parts.append("</g>")
+        y = row_y + pill_h + 44
+    h = y - 8
+    head = f"""
+<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16" fill="{t['bg']}" stroke="{t['border']}"/>
+<text class="rise" x="{pad}" y="64" font-family="{MONO}" font-size="15" letter-spacing="4" fill="{t['accent']}">TOOLKIT</text>
+<text class="rise" style="animation-delay:.08s" x="{pad - 2}" y="104" font-family="{SERIF}" font-size="34" font-weight="700" fill="{t['text']}">How I build<tspan fill="{t['accent']}">.</tspan></text>
+"""
+    def spoken(label):
+        words = label.replace("&amp;", "and").lower().capitalize()
+        return words.replace("Ai ", "AI ", 1)
+    names = "; ".join(f"{spoken(label)}: {', '.join(tools)}" for label, _, tools in TOOLKIT)
+    return svg(w, h, head + "".join(parts), css, f"Toolkit. {names}.")
+
+
 def main():
     ASSETS.mkdir(exist_ok=True)
     for name, theme in THEMES.items():
-        for card, text in {"hero": hero(theme), "stats": stats(theme)}.items():
+        for card, text in {"hero": hero(theme), "stats": stats(theme), "toolkit": toolkit(theme)}.items():
             (ASSETS / f"{card}-{name}.svg").write_text(text, encoding="utf-8")
-    print(f"Wrote {2 * len(THEMES)} cards to {ASSETS}")
+    print(f"Wrote {3 * len(THEMES)} cards to {ASSETS}")
 
 
 if __name__ == "__main__":
