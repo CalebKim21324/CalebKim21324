@@ -169,7 +169,7 @@ TOOLKIT = [
         ("JavaScript", "javascript", "#F7DF1E"), ("Java", "java", "#ED8B00"), ("C", "c", "#A8B9CC"),
         ("C++", "cplusplus", "#00599C"), ("SQL", "sql", "#336791")]),
     ("FRAMEWORKS", False, [
-        ("React", "react", "#61DAFB"), ("Next.js", "nextdotjs", "#000000"), ("React Native", "react", "#61DAFB"),
+        ("React", "react", "#61DAFB"), ("Next.js", "nextdotjs", "#000000"),
         ("Node.js", "nodedotjs", "#5FA04E"), ("Flask", "flask", "#3BABC3"), ("Tailwind CSS", "tailwindcss", "#06B6D4")]),
     ("DATA &amp; ML", False, [
         ("Supabase", "supabase", "#3FCF8E"), ("PostgreSQL", "postgresql", "#4169E1"), ("DuckDB", "duckdb", "#FFF000"),
@@ -197,7 +197,7 @@ def readable(hex_colour, t):
 def toolkit(t):
     # Drawn at about the width GitHub shows a profile README (~840px), so text appears at its real size.
     w, pad = 840, 32
-    tile, logo, pitch = 56, 30, 92
+    tile, logo = 56, 30
     x0, x1 = 184, w - pad             # tiles wrap inside this band; group labels sit left of it
     css = """
 .twinkle { animation: twinkle 2.8s ease-in-out infinite; }
@@ -206,7 +206,8 @@ def toolkit(t):
     y, parts = 108, []
     for gi, (label, hot, tools) in enumerate(TOOLKIT):
         if gi:
-            parts.append(f'<line x1="{pad}" y1="{y - 18}" x2="{w - pad}" y2="{y - 18}" stroke="{t["border"]}"/>')
+            parts.append(f'<line x1="{pad}" y1="{y - 20}" x2="{w - pad}" y2="{y - 20}" stroke="{t["border"]}"/>')
+        pitch = 92 if hot else 72        # only the AI row has captions, so it needs the wider spacing
         lines = label.split("|")
         ly = y + tile / 2 + 4.5 - (len(lines) - 1) * 9
         spans = "".join(f'<tspan x="{pad}" dy="{0 if i == 0 else 18}">{ln}</tspan>' for i, ln in enumerate(lines))
@@ -232,15 +233,17 @@ def toolkit(t):
             star = (f'<text class="twinkle" style="animation-delay:{0.4 * k:.1f}s" x="{x + tile - 8}" y="{row_y + 14}" '
                     f'text-anchor="middle" font-family="{SANS}" font-size="10" fill="{t["accent"]}">&#10022;</text>'
                     if hot else "")
+            label_text = (f'<text x="{x + tile / 2}" y="{row_y + tile + 21}" text-anchor="middle" '
+                          f'font-family="{SANS}" font-size="14" font-weight="500" fill="{t["accent"]}">{caption}</text>'
+                          if hot else f"<title>{caption}</title>")
             parts.append(
                 f'<g class="rise" style="animation-delay:{delay:.2f}s">'
                 f'<rect x="{x}" y="{row_y}" width="{tile}" height="{tile}" rx="14" {frame}/>{mark}{star}'
-                f'<text x="{x + tile / 2}" y="{row_y + tile + 21}" text-anchor="middle" font-family="{SANS}" '
-                f'font-size="14" font-weight="500" fill="{t["accent"] if hot else t["text"]}" '
-                f'fill-opacity="{1 if hot else 0.88}">{caption}</text></g>')
+                f'{label_text}</g>')
             x += pitch
-        y = row_y + tile + 21 + 46
-    h = y - 22
+        bottom = row_y + tile + (27 if hot else 0)
+        y = bottom + 40
+    h = y - 8
     head = f"""
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t['bg']}" stroke="{t['border']}"/>
 <text class="rise" x="{pad}" y="44" font-family="{MONO}" font-size="13" font-weight="600" letter-spacing="3" fill="{t['accent']}">TOOLKIT</text>
