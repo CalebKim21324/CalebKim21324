@@ -15,7 +15,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/stats-dark.svg">
-  <img alt="Two hackathon wins, two software engineering internships, three years teaching CSE, 0.723 weighted F1 on speech emotion recognition." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/stats-light.svg" width="100%">
+  <img alt="Four hackathon wins, three industry roles (two internships and a co-op), three years teaching CSE at Ohio State." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/stats-light.svg" width="100%">
 </picture>
 
 ### Projects

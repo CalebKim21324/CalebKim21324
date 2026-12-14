@@ -121,10 +121,9 @@ def hero(t):
 
 # ── Stats ─────────────────────────────────────────────────────────────────────
 STATS = [
-    ("2&#215;", "HACKATHON WINS", "JPMC Code for Good · Lovable"),
-    ("2", "SWE INTERNSHIPS", "Impiricus · O-I"),
+    ("4&#215;", "HACKATHON WINS", "Since high school"),
+    ("3", "INDUSTRY ROLES", "2 internships · 1 co-op"),
     ("3 yrs", "TEACHING CSE", "TA at Ohio State"),
-    ("0.723", "WEIGHTED F1", "Speech emotion recognition"),
 ]
 
 
@@ -134,9 +133,10 @@ def stats(t):
 .bar { transform-box: fill-box; transform-origin: center; animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 """
+    col = w / len(STATS)
     cols = []
     for i, (value, label, sub) in enumerate(STATS):
-        cx, delay = 150 + 300 * i, 0.1 + 0.12 * i
+        cx, delay = round(col * (i + 0.5)), 0.1 + 0.12 * i
         cols.append(f"""
 <g class="rise" style="animation-delay:{delay:.2f}s">
   <text x="{cx}" y="72" text-anchor="middle" font-family="{SERIF}" font-size="50" font-weight="700" fill="{t['text']}">{value}</text>
@@ -144,11 +144,11 @@ def stats(t):
   <text x="{cx}" y="140" text-anchor="middle" font-family="{SANS}" font-size="18" fill="{t['muted']}">{sub}</text>
 </g>
 <rect class="bar" style="animation-delay:{delay + 0.3:.2f}s" x="{cx - 18}" y="86" width="40" height="2.5" rx="1" fill="{t['accent']}"/>""")
-    seps = "".join(f'<line x1="{x}" y1="36" x2="{x}" y2="134" stroke="{t["border"]}"/>' for x in (300, 600, 900))
+    seps = "".join(f'<line x1="{x}" y1="36" x2="{x}" y2="134" stroke="{t["border"]}"/>' for x in (round(col * k) for k in range(1, len(STATS))))
     body = (f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16" fill="{t["bg"]}" '
             f'stroke="{t["border"]}"/>{seps}{"".join(cols)}')
-    return svg(w, h, body, css, "Two hackathon wins, two software engineering internships, "
-               "three years teaching CSE, 0.723 weighted F1 on speech emotion recognition.")
+    return svg(w, h, body, css, "Four hackathon wins, three industry roles (two internships and a co-op), "
+               "three years teaching CSE at Ohio State.")
 
 
 # ── Pulse (live) ──────────────────────────────────────────────────────────────
