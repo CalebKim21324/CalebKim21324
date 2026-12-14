@@ -3,7 +3,7 @@
 Every card is written twice, for GitHub's dark and light themes:
   hero        name, role and availability, with the shapes from kimcaleb.com
   stats       the numbers row
-  toolkit     the tools I build with, AI and workflow first
+  toolkit     a one-line motto, then the tools I build with in five columns
 
     python scripts/build_profile_assets.py
 """
@@ -142,37 +142,37 @@ def stats(t):
 
 
 # ── Toolkit ───────────────────────────────────────────────────────────────────
-# Brand logos are Simple Icons (CC0), saved in scripts/icons so the build works offline.
-# Ideas without a logo (agents, RAG, SQL) get a line icon in GLYPHS instead.
+# Five columns, one per kind of tool, under a one-line motto. Logos are Simple Icons (CC0), saved in
+# scripts/icons so the build works offline; the AI column and SQL use line icons from GLYPHS instead.
 ICONS = Path(__file__).resolve().parent / "icons"
 
-GLYPHS = {
-    "agents": '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/>'
-              '<rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/>'
-              '<path d="M12 12V8"/>',
-    "rag": '<path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.3 21a2 2 0 0 0 1.7 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/>'
-           '<path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/>',
+MOTTO = "Find out what&#8217;s true, then build what works"   # the card's headline; an amber period follows
+
+GLYPHS = {   # Lucide line icons, 24×24
+    "sparkles": '<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5'
+                'l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58'
+                'a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/>',
     "sql": '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
 }
 
-# (label, highlighted, [(caption, icon file or glyph, brand colour or None for the accent)])
+# (column label, AI column?, [(name, icon file in scripts/icons or a GLYPHS key, brand colour or None)]).
+# None draws the icon in the theme's accent (AI) or muted grey (SQL).
 TOOLKIT = [
-    ("AI &amp; AGENTS", True, [
-        ("Claude Code", "claude", "#D97757"), ("Claude API", "claude", "#D97757"),
-        ("Multi-agent", "agents", None), ("RAG", "rag", None), ("Gemini API", "googlegemini", "#8E75B2")]),
-    # One grid, logos only, a row each (None starts a new row): languages; frameworks and data;
-    # workflow and cloud.
-    ("STACK", False, [
-        ("TypeScript", "typescript", "#3178C6"), ("Python", "python", "#3776AB"),
-        ("JavaScript", "javascript", "#F7DF1E"), ("Java", "java", "#ED8B00"), ("C", "c", "#A8B9CC"),
-        ("C++", "cplusplus", "#00599C"), ("SQL", "sql", "#336791"), None,
-        ("React", "react", "#61DAFB"), ("Next.js", "nextdotjs", "#000000"), ("Node.js", "nodedotjs", "#5FA04E"),
-        ("Flask", "flask", "#3BABC3"), ("Tailwind CSS", "tailwindcss", "#06B6D4"),
-        ("Supabase", "supabase", "#3FCF8E"), ("PostgreSQL", "postgresql", "#4169E1"),
-        ("DuckDB", "duckdb", "#FFF000"), ("PyTorch", "pytorch", "#EE4C2C"), None,
-        ("Git", "git", "#F03C2E"), ("GitHub", "github", "#181717"), ("GitLab", "gitlab", "#FC6D26"),
-        ("AWS", "amazonwebservices", "#FF9900"), ("Vercel", "vercel", "#000000"), ("pytest", "pytest", "#0A9EDC"),
-        ("VS Code", "visualstudiocode", "#007ACC")]),
+    ("AI &amp; AGENTS", True, [(n, "sparkles", None) for n in
+                               ("Claude Code", "Claude API", "Multi-agent", "RAG", "Gemini API")]),
+    ("LANGUAGES", False, [("TypeScript", "typescript", "#3178C6"), ("Python", "python", "#3776AB"),
+                          ("JavaScript", "javascript", "#F7DF1E"), ("Java", "java", "#ED8B00"),
+                          ("C", "c", "#A8B9CC"), ("C++", "cplusplus", "#00599C")]),
+    ("FRAMEWORKS", False, [("React", "react", "#61DAFB"), ("React Native", "react", "#61DAFB"),
+                           ("Next.js", "nextdotjs", "#000000"), ("Node.js", "nodedotjs", "#5FA04E"),
+                           ("Flask", "flask", "#3BABC3"), ("Tailwind CSS", "tailwindcss", "#06B6D4")]),
+    ("DATA &amp; ML", False, [("SQL", "sql", None), ("PostgreSQL", "postgresql", "#4169E1"),
+                              ("Supabase", "supabase", "#3FCF8E"),
+                              ("DuckDB", "duckdb", "#FFF000"), ("PyTorch", "pytorch", "#EE4C2C")]),
+    ("TOOLS &amp; CLOUD", False, [("Git", "git", "#F03C2E"), ("GitHub", "github", "#181717"),
+                                  ("GitLab", "gitlab", "#FC6D26"), ("AWS", "amazonwebservices", "#FF9900"),
+                                  ("Vercel", "vercel", "#000000"), ("pytest", "pytest", "#0A9EDC"),
+                                  ("VS Code", "visualstudiocode", "#007ACC")]),
 ]
 
 
@@ -183,80 +183,57 @@ def logo_path(name):
 
 
 def readable(hex_colour, t):
-    """Brand colour, adjusted so it stays visible on this theme's tiles."""
+    """Brand colour, adjusted so it stays visible on this theme's background."""
     r, g, b = (int(hex_colour[i:i + 2], 16) / 255 for i in (1, 3, 5))
     lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
     if t is THEMES["dark"] and lum < 0.12:
         return t["text"]                       # black logos (GitHub, Vercel, Next.js) go white
-    if t is THEMES["light"] and lum > 0.8:
-        return "#{:02x}{:02x}{:02x}".format(*(round(c * 255 * 0.88) for c in (r, g, b)))  # bright yellows deepen a touch
+    if t is THEMES["light"] and lum > 0.6:      # pale logos (React, C, JavaScript, DuckDB) darken on white
+        return "#{:02x}{:02x}{:02x}".format(*(round(c * 255 * 0.6 / lum) for c in (r, g, b)))
     return hex_colour
 
 
 def toolkit(t):
     # Drawn at about the width GitHub shows a profile README (~840px), so text appears at its real size.
-    w, pad = 840, 32
-    tile, logo = 56, 30
-    x0, x1 = 184, w - pad             # tiles wrap inside this band; group labels sit left of it
-    css = """
-.twinkle { animation: twinkle 2.8s ease-in-out infinite; }
-@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
-"""
-    y, parts = 108, []
-    for gi, (label, hot, tools) in enumerate(TOOLKIT):
-        if gi:
-            parts.append(f'<line x1="{pad}" y1="{y - 20}" x2="{w - pad}" y2="{y - 20}" stroke="{t["border"]}"/>')
-        pitch = 92 if hot else 68        # only the AI row has captions, so it needs the wider spacing
-        lines = label.split("|")
-        ly = y + tile / 2 + 4.5 - (len(lines) - 1) * 9
-        spans = "".join(f'<tspan x="{pad}" dy="{0 if i == 0 else 18}">{ln}</tspan>' for i, ln in enumerate(lines))
-        parts.append(f'<text class="rise" style="animation-delay:{0.15 + 0.1 * gi:.2f}s" y="{ly:.1f}" '
-                     f'font-family="{MONO}" font-size="13" font-weight="600" letter-spacing="2" '
-                     f'fill="{t["accent"] if hot else t["muted"]}">{spans}</text>')
-        x, row_y = x0, y
-        for k, item in enumerate(tools):
-            if item is None or x + tile > x1:
-                x, row_y = x0, row_y + tile + (40 if hot else 12)
-                if item is None:
-                    continue
-            caption, icon, colour = item
-            delay = 0.2 + 0.1 * gi + 0.035 * k
-            ink = t["accent"] if colour is None else readable(colour, t)
-            frame = (f'fill="{t["accent"]}" fill-opacity="0.08" stroke="{t["accent"]}" stroke-opacity="0.5"' if hot
-                     else f'fill="{t["panel"]}" stroke="{t["border"]}"')
-            ix, iy = x + (tile - logo) / 2, row_y + (tile - logo) / 2
-            if icon in GLYPHS:
-                mark = (f'<svg x="{ix}" y="{iy}" width="{logo}" height="{logo}" viewBox="0 0 24 24" fill="none" '
-                        f'stroke="{ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-                        f'{GLYPHS[icon]}</svg>')
+    w, pad, gutter = 840, 32, 28
+    cw = (w - 2 * pad - gutter * (len(TOOLKIT) - 1)) / len(TOOLKIT)
+    top, pitch, icon = 152, 31, 16             # column labels' baseline, item spacing, icon size
+    longest = max(len(tools) for _, _, tools in TOOLKIT)
+    bottom = top + 18 + longest * pitch
+    parts = []
+    for i, (label, hot, tools) in enumerate(TOOLKIT):
+        x = pad + i * (cw + gutter)
+        if i:
+            sx = x - gutter / 2
+            parts.append(f'<line x1="{sx:.1f}" y1="{top - 18}" x2="{sx:.1f}" y2="{bottom - 10}" stroke="{t["border"]}"/>')
+        items = [f'<text x="{x:.1f}" y="{top}" font-family="{MONO}" font-size="12" font-weight="600" letter-spacing="2" '
+                 f'fill="{t["accent"] if hot else t["muted"]}">{label}</text>']
+        for k, (name, mark, colour) in enumerate(tools):
+            iy = top + 20 + k * pitch
+            ink = readable(colour, t) if colour else (t["accent"] if hot else t["muted"])
+            if mark in GLYPHS:
+                items.append(f'<svg x="{x:.1f}" y="{iy}" width="{icon}" height="{icon}" viewBox="0 0 24 24" fill="none" '
+                             f'stroke="{ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                             f'{GLYPHS[mark]}</svg>')
             else:
-                mark = (f'<svg x="{ix}" y="{iy}" width="{logo}" height="{logo}" viewBox="0 0 24 24">'
-                        f'<path fill="{ink}" d="{logo_path(icon)}"/></svg>')
-            star = (f'<text class="twinkle" style="animation-delay:{0.4 * k:.1f}s" x="{x + tile - 8}" y="{row_y + 14}" '
-                    f'text-anchor="middle" font-family="{SANS}" font-size="10" fill="{t["accent"]}">&#10022;</text>'
-                    if hot else "")
-            label_text = (f'<text x="{x + tile / 2}" y="{row_y + tile + 21}" text-anchor="middle" '
-                          f'font-family="{SANS}" font-size="14" font-weight="500" fill="{t["accent"]}">{caption}</text>'
-                          if hot else f"<title>{caption}</title>")
-            parts.append(
-                f'<g class="rise" style="animation-delay:{delay:.2f}s">'
-                f'<rect x="{x}" y="{row_y}" width="{tile}" height="{tile}" rx="14" {frame}/>{mark}{star}'
-                f'{label_text}</g>')
-            x += pitch
-        bottom = row_y + tile + (27 if hot else 0)
-        y = bottom + 40
-    h = y - 8
+                items.append(f'<svg x="{x:.1f}" y="{iy}" width="{icon}" height="{icon}" viewBox="0 0 24 24">'
+                             f'<path fill="{ink}" d="{logo_path(mark)}"/></svg>')
+            items.append(f'<text x="{x + icon + 10:.1f}" y="{iy + 13}" font-family="{SANS}" font-size="14.5" '
+                         f'fill="{t["text"]}">{name}</text>')
+        parts.append(f'<g class="rise" style="animation-delay:{0.2 + 0.08 * i:.2f}s">{"".join(items)}</g>')
+    h = bottom + 22
     head = f"""
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t['bg']}" stroke="{t['border']}"/>
 <text class="rise" x="{pad}" y="44" font-family="{MONO}" font-size="13" font-weight="600" letter-spacing="3" fill="{t['accent']}">TOOLKIT</text>
-<text class="rise" style="animation-delay:.08s" x="{pad - 1}" y="76" font-family="{SERIF}" font-size="26" font-weight="700" fill="{t['text']}">How I build<tspan fill="{t['accent']}">.</tspan></text>
+<text class="rise" style="animation-delay:.08s" x="{pad - 1}" y="80" font-family="{SERIF}" font-size="26" font-weight="700" fill="{t['text']}">{MOTTO}<tspan fill="{t['accent']}">.</tspan></text>
+<line x1="{pad}" y1="108" x2="{w - pad}" y2="108" stroke="{t['border']}"/>
 """
 
     def spoken(label):
-        words = label.replace("|", " ").replace("&amp;", "and").lower().capitalize()
-        return words.replace("Ai ", "AI ", 1).replace(" ml", " ML")
-    names = "; ".join(f"{spoken(label)}: {', '.join(i[0] for i in tools if i)}" for label, _, tools in TOOLKIT)
-    return svg(w, h, head + "".join(parts), css, f"Toolkit. {names}.")
+        return label.replace("&amp;", "and").lower().capitalize().replace("Ai ", "AI ", 1).replace(" ml", " ML")
+    names = "; ".join(f"{spoken(label)}: {', '.join(n for n, _, _ in tools)}" for label, _, tools in TOOLKIT)
+    motto = MOTTO.replace("&#8217;", "'")
+    return svg(w, h, head + "".join(parts), "", f"Toolkit. {motto}. {names}.")
 
 
 def main():
