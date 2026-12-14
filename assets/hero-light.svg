@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Caleb Kim, Software Engineer. Computer Science and Engineering, The Ohio State University, December 2026. Open to full-time software engineering roles.">
+<title>Caleb Kim, Software Engineer. Computer Science and Engineering, The Ohio State University, December 2026. Open to full-time software engineering roles.</title>
+<style>
+.rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+.ping { transform-box: fill-box; transform-origin: center; animation: ping 2s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+.stairs { stroke-dasharray: 130; animation: draw 1.6s ease-out .7s both; }
+@keyframes draw { from { stroke-dashoffset: 130; } to { stroke-dashoffset: 0; } }
+.twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.drift { animation: drift 6s ease-in-out infinite; }
+@keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+</style>
+
+<rect x="0.5" y="0.5" width="1199" height="339" rx="18" fill="#ffffff" stroke="#e4e4e7"/>
+<clipPath id="card"><rect x="1" y="1" width="1198" height="338" rx="18"/></clipPath>
+<g clip-path="url(#card)"><g stroke="#0f172a" stroke-opacity="0.04" stroke-width="1"><line x1="40" y1="0" x2="40" y2="340"/><line x1="80" y1="0" x2="80" y2="340"/><line x1="120" y1="0" x2="120" y2="340"/><line x1="160" y1="0" x2="160" y2="340"/><line x1="200" y1="0" x2="200" y2="340"/><line x1="240" y1="0" x2="240" y2="340"/><line x1="280" y1="0" x2="280" y2="340"/><line x1="320" y1="0" x2="320" y2="340"/><line x1="360" y1="0" x2="360" y2="340"/><line x1="400" y1="0" x2="400" y2="340"/><line x1="440" y1="0" x2="440" y2="340"/><line x1="480" y1="0" x2="480" y2="340"/><line x1="520" y1="0" x2="520" y2="340"/><line x1="560" y1="0" x2="560" y2="340"/><line x1="600" y1="0" x2="600" y2="340"/><line x1="640" y1="0" x2="640" y2="340"/><line x1="680" y1="0" x2="680" y2="340"/><line x1="720" y1="0" x2="720" y2="340"/><line x1="760" y1="0" x2="760" y2="340"/><line x1="800" y1="0" x2="800" y2="340"/><line x1="840" y1="0" x2="840" y2="340"/><line x1="880" y1="0" x2="880" y2="340"/><line x1="920" y1="0" x2="920" y2="340"/><line x1="960" y1="0" x2="960" y2="340"/><line x1="1000" y1="0" x2="1000" y2="340"/><line x1="1040" y1="0" x2="1040" y2="340"/><line x1="1080" y1="0" x2="1080" y2="340"/><line x1="1120" y1="0" x2="1120" y2="340"/><line x1="1160" y1="0" x2="1160" y2="340"/><line x1="0" y1="40" x2="1200" y2="40"/><line x1="0" y1="80" x2="1200" y2="80"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="160" x2="1200" y2="160"/><line x1="0" y1="200" x2="1200" y2="200"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="280" x2="1200" y2="280"/><line x1="0" y1="320" x2="1200" y2="320"/></g></g>
+
+<g class="rise" style="animation-delay:.05s">
+  <rect x="64" y="52" width="470" height="40" rx="20" fill="#fafafa" stroke="#e4e4e7"/>
+  <circle class="ping" cx="88" cy="72" r="5.5" fill="#16a34a"/>
+  <circle cx="88" cy="72" r="5.5" fill="#16a34a"/>
+  <text x="106" y="77.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#71717a">Open to full-time software engineering roles</text>
+</g>
+<text class="rise" style="animation-delay:.2s" x="64" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" letter-spacing="4" fill="#d97706">HI, I&#8217;M CALEB KIM</text>
+<text class="rise" style="animation-delay:.32s" x="60" y="214" font-family="Georgia, 'Times New Roman', serif" font-size="70" font-weight="700" fill="#18181b">Software Engineer<tspan fill="#d97706">.</tspan></text>
+<text class="rise" style="animation-delay:.45s" x="64" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" fill="#71717a">Computer Science &amp; Engineering · The Ohio State University</text>
+<text class="rise" style="animation-delay:.55s" x="64" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#71717a" fill-opacity=".8">B.S. Dec 2026 · Columbus, OH · kimcaleb.com</text>
+
+<g class="rise" style="animation-delay:.3s">
+  <g fill="#d4d4d8"><circle cx="836" cy="36" r="1.6"/><circle cx="836" cy="48" r="1.6"/><circle cx="836" cy="60" r="1.6"/><circle cx="836" cy="72" r="1.6"/><circle cx="836" cy="84" r="1.6"/><circle cx="836" cy="96" r="1.6"/><circle cx="848" cy="36" r="1.6"/><circle cx="848" cy="48" r="1.6"/><circle cx="848" cy="60" r="1.6"/><circle cx="848" cy="72" r="1.6"/><circle cx="848" cy="84" r="1.6"/><circle cx="848" cy="96" r="1.6"/><circle cx="860" cy="36" r="1.6"/><circle cx="860" cy="48" r="1.6"/><circle cx="860" cy="60" r="1.6"/><circle cx="860" cy="72" r="1.6"/><circle cx="860" cy="84" r="1.6"/><circle cx="860" cy="96" r="1.6"/><circle cx="872" cy="36" r="1.6"/><circle cx="872" cy="48" r="1.6"/><circle cx="872" cy="60" r="1.6"/><circle cx="872" cy="72" r="1.6"/><circle cx="872" cy="84" r="1.6"/><circle cx="872" cy="96" r="1.6"/><circle cx="884" cy="36" r="1.6"/><circle cx="884" cy="48" r="1.6"/><circle cx="884" cy="60" r="1.6"/><circle cx="884" cy="72" r="1.6"/><circle cx="884" cy="84" r="1.6"/><circle cx="884" cy="96" r="1.6"/><circle cx="896" cy="36" r="1.6"/><circle cx="896" cy="48" r="1.6"/><circle cx="896" cy="60" r="1.6"/><circle cx="896" cy="72" r="1.6"/><circle cx="896" cy="84" r="1.6"/><circle cx="896" cy="96" r="1.6"/></g>
+  <path class="drift" d="M818 196 L828 180 L838 196 L848 180 L858 196 L868 180 L878 196" fill="none" stroke="#d4d4d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="918" y="82" width="196" height="222" rx="20" fill="none" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="902" y="66" width="196" height="222" rx="20" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="1000" y="196" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="700" fill="#18181b">CK</text>
+  <text x="1000" y="240" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" letter-spacing="2" fill="#71717a">OHIO STATE &#8217;26</text>
+  <circle cx="906" cy="284" r="24" fill="#111827" stroke="#ffffff" stroke-width="4"/>
+  <path d="M906 270 V298 M897 279 H915" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path class="stairs" d="M1098 70 V56 H1112 V42 H1126 V28 H1140 V20" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(1144 196)">
+    <rect x="-5" y="0" width="10" height="10" transform="rotate(45)" fill="none" stroke="#d4d4d8" stroke-width="1.5"/>
+    <rect x="-4" y="22" width="8" height="8" transform="rotate(45 0 26)" fill="#d4d4d8"/>
+    <rect class="twinkle" x="-4" y="42" width="8" height="8" transform="rotate(45 0 46)" fill="#d97706"/>
+    <rect x="-4" y="62" width="8" height="8" transform="rotate(45 0 66)" fill="#d4d4d8"/>
+  </g>
+</g>
+
+</svg>
