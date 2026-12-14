@@ -2,25 +2,14 @@
 
 Every card is written twice, for GitHub's dark and light themes:
   hero        name, role and availability, with the shapes from kimcaleb.com
-  stats       four numbers
-  pulse       the last 12 months of contributions drawn as a waveform
+  stats       the numbers row
 
-pulse needs the GitHub API: set GITHUB_TOKEN (and optionally GH_LOGIN).
-Without a token it is skipped. A daily workflow
-(.github/workflows/pulse.yml) reruns this script so the pulse stays current.
-
-    GITHUB_TOKEN=... python scripts/build_profile_assets.py
+    python scripts/build_profile_assets.py
 """
 
-import json
-import math
-import os
-import urllib.request
-from datetime import date
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
-LOGIN = os.environ.get("GH_LOGIN", "CalebKim21324")
 
 THEMES = {
     "dark": {
@@ -151,102 +140,12 @@ def stats(t):
                "three years teaching CSE at Ohio State.")
 
 
-# ── Pulse (live) ──────────────────────────────────────────────────────────────
-QUERY = """query($login: String!) { user(login: $login) { contributionsCollection {
-  contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }"""
-
-
-def fetch_weeks(token):
-    """Return ([(first day of week, count)], total) for the last 12 months."""
-    request = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": {"login": LOGIN}}).encode(),
-        headers={"Authorization": f"bearer {token}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        calendar = json.load(response)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    weeks = [(date.fromisoformat(w["contributionDays"][0]["date"]),
-              sum(d["contributionCount"] for d in w["contributionDays"]))
-             for w in calendar["weeks"]]
-    return weeks, calendar["totalContributions"]
-
-
-def smooth_path(points):
-    """Catmull-Rom spline through points, as SVG cubic Bezier commands."""
-    cmds = []
-    for i in range(len(points) - 1):
-        p0, p1 = points[max(i - 1, 0)], points[i]
-        p2, p3 = points[i + 1], points[min(i + 2, len(points) - 1)]
-        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
-        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
-        cmds.append(f"C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f}")
-    return " ".join(cmds)
-
-
-def pulse(t, weeks, total):
-    w, h, left, right, cy, amp = 1200, 220, 48, 1152, 116, 56
-    counts = [c for _, c in weeks]
-    peak = max(counts) or 1
-    step = (right - left) / max(len(counts) - 1, 1)
-    # sqrt keeps quiet weeks visible next to busy ones; 1.5 px is the resting line
-    half = [1.5 + (amp - 1.5) * math.sqrt(c / peak) for c in counts]
-    top = [(left + i * step, cy - v) for i, v in enumerate(half)]
-    bottom = [(left + i * step, cy + v) for i, v in enumerate(half)][::-1]
-    shape = (f"M{top[0][0]:.1f} {top[0][1]:.1f} {smooth_path(top)} "
-             f"L{bottom[0][0]:.1f} {bottom[0][1]:.1f} {smooth_path(bottom)} Z")
-
-    months, seen = [], set()
-    for i, (start, _) in enumerate(weeks):
-        if start.day <= 7 and start.month not in seen and 0 < i < len(weeks) - 2:
-            seen.add(start.month)
-            months.append(f'<text x="{left + i * step:.0f}" y="{h - 18}" text-anchor="middle">'
-                          f'{start.strftime("%b")}</text>')
-
-    css = """
-.sweep { animation: sweep 7s cubic-bezier(.45,0,.55,1) infinite; }
-@keyframes sweep { from { transform: translateX(-260px); } to { transform: translateX(1300px); } }
-.breathe { transform-box: fill-box; transform-origin: center; animation: breathe 7s ease-in-out infinite; }
-@keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.94); } }
-"""
-    body = f"""
-<defs>
-  <linearGradient id="ink" x1="0" x2="1">
-    <stop offset="0" stop-color="{t['accent']}" stop-opacity=".25"/>
-    <stop offset=".5" stop-color="{t['accent']}" stop-opacity=".9"/>
-    <stop offset="1" stop-color="{t['accent_soft']}" stop-opacity=".55"/>
-  </linearGradient>
-  <linearGradient id="sheen" x1="0" x2="1">
-    <stop offset="0" stop-color="{t['sheen']}" stop-opacity="0"/>
-    <stop offset=".5" stop-color="{t['sheen']}" stop-opacity=".55"/>
-    <stop offset="1" stop-color="{t['sheen']}" stop-opacity="0"/>
-  </linearGradient>
-  <clipPath id="wave"><path d="{shape}"/></clipPath>
-</defs>
-<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16" fill="{t['bg']}" stroke="{t['border']}"/>
-<text x="{left}" y="42" font-family="{MONO}" font-size="15" letter-spacing="2.5" fill="{t['accent']}">THE LAST 12 MONTHS, AS A WAVEFORM</text>
-<text x="{right}" y="42" text-anchor="end" font-family="{MONO}" font-size="15" fill="{t['muted']}">{total:,} contributions</text>
-<line x1="{left}" y1="{cy}" x2="{right}" y2="{cy}" stroke="{t['faint']}" stroke-dasharray="2 6"/>
-<g class="breathe">
-  <path d="{shape}" fill="url(#ink)"/>
-  <g clip-path="url(#wave)"><rect class="sweep" x="0" y="0" width="220" height="{h}" fill="url(#sheen)"/></g>
-</g>
-<g font-family="{MONO}" font-size="14" fill="{t['muted']}">{"".join(months)}</g>
-"""
-    return svg(w, h, body, css, f"{total} GitHub contributions in the last 12 months, "
-               "drawn as a waveform of weekly totals.")
-
-
 def main():
     ASSETS.mkdir(exist_ok=True)
-    token = os.environ.get("GITHUB_TOKEN")
-    weeks = fetch_weeks(token) if token else None
     for name, theme in THEMES.items():
-        cards = {"hero": hero(theme), "stats": stats(theme)}
-        if weeks:
-            cards["pulse"] = pulse(theme, *weeks)
-        for card, text in cards.items():
+        for card, text in {"hero": hero(theme), "stats": stats(theme)}.items():
             (ASSETS / f"{card}-{name}.svg").write_text(text, encoding="utf-8")
-    print(f"Wrote {len(cards) * len(THEMES)} cards to {ASSETS}"
-          + ("" if weeks else " (no GITHUB_TOKEN: pulse skipped)"))
+    print(f"Wrote {2 * len(THEMES)} cards to {ASSETS}")
 
 
 if __name__ == "__main__":

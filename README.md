@@ -1,5 +1,4 @@
-<!-- Cards in ./assets are drawn by scripts/build_profile_assets.py (dark + light).
-     The contribution waveform is redrawn daily by .github/workflows/pulse.yml. -->
+<!-- Cards in ./assets are drawn by scripts/build_profile_assets.py (dark + light). -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/hero-dark.svg">
@@ -33,8 +32,3 @@
 <p align="center">
   <img src="https://skillicons.dev/icons?i=ts,js,py,java,cpp,react,nextjs,tailwind,nodejs,flask,supabase,postgres,pytorch,vercel,git&theme=dark&perline=15" alt="TypeScript, JavaScript, Python, Java, C++, React, Next.js, Tailwind CSS, Node.js, Flask, Supabase, PostgreSQL, PyTorch, Vercel, Git"/>
 </p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/pulse-dark.svg">
-  <img alt="My GitHub contributions over the last 12 months, drawn as a waveform of weekly totals." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/pulse-light.svg" width="100%">
-</picture>
