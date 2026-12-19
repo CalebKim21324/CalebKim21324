@@ -32,7 +32,7 @@
 |:--|:--|:--|
 | **[SplitPatch](https://github.com/CalebKim21324/SplitPatch)**<br><sub>DevHacks '26 · Riot Games track</sub> | A Claude agent proposes League of Legends balance patches; locked verifiers and a simulator reject the bad ones (15 of 15). | Python · Claude API · pytest |
 | **[Inae](https://github.com/CalebKim21324/inae)**<br><sub>[live demo](https://inae-alpha.vercel.app/demo)</sub> | The life hub I use every day: goals, week, journal and memories on one page. | Next.js · TypeScript · Supabase |
-| **Speech emotion recognition**<br><sub>CSE 5526 challenge</sub> | Hears emotion in voices it has never heard: a CNN-BiLSTM ensemble trained from scratch, 0.723 weighted F1. | PyTorch |
+| **Speech emotion recognition**<br><sub>Neural networks challenge</sub> | Hears emotion in voices it has never heard: a CNN-BiLSTM ensemble trained from scratch, 0.723 weighted F1. | PyTorch |
 | **CareerWise** 🏆<br><sub>Winner · JPMC Code for Good 2025</sub> | Economic-mobility dashboard for Metro Atlanta, built for the nonprofit CareerRise. | React · TypeScript · Supabase |
 | **[Checkpoint](https://devpost.com/software/c-a7g4z0)** 🏆<br><sub>Winner · Lovable Hackathon 2025</sub> | A habit tracker that locks distracting apps until you tap a real-world checkpoint. | React Native · Supabase |
 
