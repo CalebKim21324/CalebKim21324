@@ -121,16 +121,17 @@ def hero(t, phone=False):
 
 
 # ── Buttons ───────────────────────────────────────────────────────────────────
-BUTTONS = {"portfolio": ("kimcaleb.com", 106), "resume": ("R&#233;sum&#233;", 72),
-           "linkedin": ("LinkedIn", 76), "email": ("Email", 58)}
+# Together they just fit on one line of a phone.
+BUTTONS = {"portfolio": ("kimcaleb.com", 98), "resume": ("R&#233;sum&#233;", 66),
+           "linkedin": ("LinkedIn", 70), "email": ("Email", 52)}
 
 
 def button(t, words, width, filled):
-    h = 34
+    h = 30
     fill, ink = (t["text"], t["bg"]) if filled else (t["bg"], t["text"])
     edge = t["text"] if filled else t["border"]
     body = (f'<rect x="0.5" y="0.5" width="{width - 1}" height="{h - 1}" rx="6" fill="{fill}" stroke="{edge}"/>'
-            + text(width / 2, 22, 13.5, ink, words, ' font-weight="500" text-anchor="middle"'))
+            + text(width / 2, 19.5, 12.5, ink, words, ' font-weight="500" text-anchor="middle"'))
     return svg(width, h, body, words)
 
 
