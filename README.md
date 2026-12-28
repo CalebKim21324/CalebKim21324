@@ -1,6 +1,6 @@
 <!-- The pictures in ./assets are drawn by scripts/build_profile_assets.py (dark + light). -->
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/hero-dark.svg"><img alt="Caleb Kim. Software and AI Engineer. I build AI agents and full-stack apps. New computer science grad from Ohio State." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/hero-light.svg" width="100%"></picture>
+<a href="https://kimcaleb.com"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/hero-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/hero-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/hero-dark.svg"><img alt="Caleb Kim. Software and AI Engineer. I build AI agents and full-stack apps. New computer science grad from Ohio State." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/hero-light.svg" width="100%"></picture></a>
 
 <p>
   <a href="https://kimcaleb.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/button-portfolio-dark.svg"><img alt="kimcaleb.com" src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/button-portfolio-light.svg" height="34"></picture></a>
@@ -9,36 +9,27 @@
   <a href="mailto:calebkim21324@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/button-email-dark.svg"><img alt="Email" src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/button-email-light.svg" height="34"></picture></a>
 </p>
 
-### Where I've Worked
+### Projects
 
-<table>
-  <tr>
-    <td width="64"><img alt="" src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/logos/impiricus.png" width="36" height="36"></td>
-    <td width="776"><b>Software Engineer Intern</b>, Impiricus<br><sub>Ascend: Samples Integration, Summer 2026</sub></td>
-  </tr>
-  <tr>
-    <td width="64"><img alt="" src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/logos/oi.png" width="36" height="36"></td>
-    <td width="776"><b>Software Engineer Intern</b>, O-I<br><sub>Internal LLM Improvement, May – Dec 2025</sub></td>
-  </tr>
-  <tr>
-    <td width="64"><img alt="" src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/logos/ohio-state.png" width="36" height="36"></td>
-    <td width="776"><b>CSE Undergraduate Teaching Assistant</b>, Ohio State University<br><sub>CSE 1222: Programming in C++, 2023 – 2026</sub></td>
-  </tr>
-</table>
+<!-- No spaces between the cards: two halves only fit side by side without one. -->
+<p><a href="https://kimcaleb.com/projects"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-careerwise-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-careerwise-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-careerwise-dark.svg"><img alt="CareerWise. Winner, JPMC Code for Good 2025. Economic mobility scores for Metro Atlanta's 10 counties, built for the nonprofit CareerRise. React, TypeScript, Supabase." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-careerwise-light.svg" width="50%" align="top"></picture></a><!--
+--><a href="https://devpost.com/software/c-a7g4z0"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-checkpoint-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-checkpoint-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-checkpoint-dark.svg"><img alt="Checkpoint. 1st place, Lovable x BDAA 2025. Locks distracting apps until you tap a real-world checkpoint. React Native, Supabase." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-checkpoint-light.svg" width="50%" align="top"></picture></a><!--
+--><a href="https://www.campnotes.lol"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-campnotes-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-campnotes-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-campnotes-dark.svg"><img alt="Camp Notes. Live at campnotes.lol. League of Legends stats site for junglers: tier lists counted from real games. Next.js, TypeScript, Riot API." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-campnotes-light.svg" width="50%" align="top"></picture></a><!--
+--><a href="https://kimcaleb.com/projects/speech-emotion"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-speech-emotion-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-speech-emotion-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-speech-emotion-dark.svg"><img alt="Speech Emotion Recognition. Neural networks challenge. Names the emotion in a voice it has never heard. PyTorch, Python." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-speech-emotion-light.svg" width="50%" align="top"></picture></a><!--
+--><a href="https://github.com/CalebKim21324/SplitPatch"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-splitpatch-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-splitpatch-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-splitpatch-dark.svg"><img alt="SplitPatch. DevHacks '26, Riot Games track. An agentic workflow that automates League of Legends balance patches. Claude API, Python." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-splitpatch-light.svg" width="50%" align="top"></picture></a><!--
+--><a href="https://kimcaleb.com/projects/botbroker"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-botbroker-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-botbroker-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-botbroker-dark.svg"><img alt="BotBroker. Ohio State capstone project. An AI agent that suggests whether to buy a tech stock, and how much. RAG, Claude API, Flask." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-botbroker-light.svg" width="50%" align="top"></picture></a></p>
 
-### What I've Built
+<details>
+<summary>More projects</summary>
 
-| Project | What it is |
-|:--|:--|
-| **[CareerWise](https://kimcaleb.com/projects)**<br><sub>Winner, JPMC Code for Good 2025</sub> | Economic mobility scores for Metro Atlanta's 10 counties, built for the nonprofit CareerRise.<br><sub>React, TypeScript, Supabase</sub> |
-| **[Checkpoint](https://devpost.com/software/c-a7g4z0)**<br><sub>1st place, Lovable x BDAA 2025</sub> | Locks distracting apps until you tap a real-world checkpoint.<br><sub>React Native, Supabase</sub> |
-| **[Camp Notes](https://kimcaleb.com/projects/campnotes)**<br><sub>Live at <a href="https://www.campnotes.lol">campnotes.lol</a></sub> | League of Legends stats site for junglers: tier lists counted from real games.<br><sub>Next.js, TypeScript, Riot API</sub> |
-| **[Speech Emotion Recognition](https://kimcaleb.com/projects/speech-emotion)**<br><sub>Neural networks challenge</sub> | Names the emotion in a voice it has never heard.<br><sub>PyTorch, Python</sub> |
-| **[SplitPatch](https://kimcaleb.com/projects/splitpatch)**<br><sub>DevHacks '26, Riot Games track, <a href="https://github.com/CalebKim21324/SplitPatch">code</a></sub> | An agentic workflow that automates League of Legends balance patches.<br><sub>Claude API, Python</sub> |
-| **[BotBroker](https://kimcaleb.com/projects/botbroker)**<br><sub>Ohio State capstone project</sub> | An AI agent that suggests whether to buy a tech stock, and how much.<br><sub>RAG, Claude API, Flask</sub> |
+- **[Inae](https://inae-alpha.vercel.app/demo)**: the life hub I use every day, under a sky drawn at the real minute ([code](https://github.com/CalebKim21324/inae))
+- **Daily Devotional Bot**: keeps a Discord group reading the Bible every day
+- **[Rhythm Todo App](https://www.figma.com/proto/eKeVegVjxIxTqInzRwhu4G/CoolTech-Project---App-to-help-organize?node-id=153-6&starting-point-node-id=153%3A6)**: an Android productivity app, prototyped in Figma
+- **Buckeye Fitness**: workout and meal plans, built around Ohio State's gyms
+- **[Weather App](https://github.com/CalebKim21324/Weather-App)**: current conditions for any city, with a photo
 
-<sub>More at [kimcaleb.com/projects](https://kimcaleb.com/projects).</sub>
+</details>
 
-### What I Use
+### Tools
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/tools-dark.svg"><img alt="TypeScript, Python, React, Next.js, Claude API, C++, PyTorch, Flask, Supabase, Git." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/tools-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/tools-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/tools-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/tools-dark.svg"><img alt="Tools. AI: Claude API, Claude Code, AI agents, RAG, PyTorch; Languages: TypeScript, Python, JavaScript, C++, SQL; Frameworks: React, Next.js, React Native, Node.js, Flask; Data and DevOps: Supabase, PostgreSQL, DuckDB, AWS, Git." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/tools-light.svg" width="100%"></picture>
