@@ -2,14 +2,11 @@
 
 Every card is written twice, for GitHub's dark and light themes:
   hero            the same words as the hero on the site, beside the CK logo
-  project-<name>  a card for each project, with a small moving picture
   tools           the tools I use, in the four groups of my resume
   button-<name>   the links under the hero
-All but the buttons also come as <name>-phone, because the wide ones shrink too far to read there.
+The hero and tools also come as hero-phone and tools-phone, because the wide ones shrink too far to read there.
 
-Images on GitHub can't run scripts or react to a mouse, so everything that moves is CSS inside the SVG. Without the
-animation (or with reduced motion) each picture is its finished state. Only transform, opacity and a line drawing itself
-are animated, and nothing keeps a last frame ("backwards", never "forwards").
+Images on GitHub can't run scripts, so what moves in the hero is CSS inside the SVG. With reduced motion it stands still.
 
     python scripts/build_profile_assets.py
 """
@@ -135,140 +132,6 @@ def button(t, words, width, filled):
     return svg(width, h, body, words)
 
 
-# ── Projects ──────────────────────────────────────────────────────────────────
-# Two to a row, each image half the page wide with its half of the gap inside it, and the gap below too. Every small picture is 96 by 56, in amber
-# and gray, and says what the project does. They run at different moments, and rest most of the time.
-CARD_MOTION = """
-.a{animation:6s infinite}.p{transform-box:fill-box;transform-origin:center}
-.hex{animation-name:hex}@keyframes hex{0%,22%,to{opacity:1}11%{opacity:.15}}
-.phone{animation-name:phone;animation-timing-function:cubic-bezier(.5,0,.2,1)}@keyframes phone{0%,12%,86%,to{transform:none}28%,66%{transform:translateX(11px)}}
-.shut{animation-name:shut}@keyframes shut{0%,30%,84%,to{transform:translateY(3px)}36%,78%{transform:none}}
-.wave{animation-name:wave}@keyframes wave{0%,22%,48%,to{opacity:.25}32%{opacity:1}}
-.climb{animation-name:climb;animation-timing-function:cubic-bezier(.5,0,.2,1)}@keyframes climb{0%{opacity:0;transform:translateY(34px)}5%,16%{opacity:1;transform:translateY(34px)}26%,40%{transform:translateY(17px)}50%,94%{opacity:1;transform:none}to{opacity:0;transform:none}}
-.bar{animation:bar 1.5s ease-in-out infinite alternate}@keyframes bar{from{transform:scaleY(.3)}}
-.pop{animation-name:pop}@keyframes pop{0%,8%{opacity:0;transform:scale(.4)}13%,94%{opacity:1;transform:none}to{opacity:0;transform:none}}
-.no{animation-name:no}@keyframes no{0%,16%,36%,to{opacity:0}19%,33%{opacity:1}}
-.late{animation-name:late}@keyframes late{0%,37%{opacity:0;transform:scale(.4)}42%,94%{opacity:1;transform:none}to{opacity:0;transform:none}}
-.last{animation-name:last}@keyframes last{0%,50%{opacity:0;transform:scale(.4)}55%,94%{opacity:1;transform:none}to{opacity:0;transform:none}}
-.draw{animation-name:draw;animation-timing-function:ease-in-out}@keyframes draw{0%{stroke-dashoffset:1;opacity:1}38%,94%{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:0;opacity:0}}
-.end{animation-name:end}@keyframes end{0%,35%{opacity:0;transform:scale(.2)}41%,94%{opacity:1;transform:none}to{opacity:0;transform:none}}
-""".replace("\n", "")
-
-
-def counties(t):
-    """Ten counties, shaded by score"""
-    scores = (.4, .65, .95, .3, 1, .55, .8, .5, .85, .35)
-    places = [(x + .5, 0) for x in range(3)] + [(x, 1) for x in range(4)] + [(x + .5, 2) for x in range(3)]
-    return "".join(
-        f'<path class="a hex" style="animation-delay:{i * .13:.2f}s" fill="{t["accent"]}" fill-opacity="{score}" '
-        f'd="M{38 + x * 16.6:.1f} {4.5 + y * 14.4:.1f}l7.2 4.2v8.3l-7.2 4.2l-7.2 -4.2v-8.3z"/>'
-        for i, (score, (x, y)) in enumerate(zip(scores, places)))
-
-
-def unlock(t):
-    """A phone taps a checkpoint and its lock opens"""
-    waves = "".join(f'<path class="a wave" style="animation-delay:{i * .12:.2f}s" d="M{77 - i * 5} {28 - r}a{r + 3} {r + 3} 0 0 0 0 {2 * r}"/>'
-                    for i, r in enumerate((5, 9)))
-    return (f'<g fill="none" stroke="{t["muted"]}" stroke-width="1.6" stroke-linecap="round">{waves}</g>'
-            f'<circle cx="87" cy="28" r="5" fill="{t["muted"]}"/>'
-            f'<g class="a phone"><rect x="23" y="4" width="28" height="48" rx="6" fill="{t["bg"]}" stroke="{t["muted"]}" stroke-width="1.6"/>'
-            f'<path class="a shut" d="M33 27v-6a4 4 0 0 1 8 0v1.5" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round"/>'
-            f'<rect x="30.5" y="26" width="13" height="10.5" rx="2.5" fill="{t["accent"]}"/></g>')
-
-
-def tiers(t):
-    """A champion climbs the tier list"""
-    out = []
-    for r, name in enumerate("SAB"):
-        y = 4 + r * 17
-        out.append(text(20, y + 11, 11, t["muted"], name, ' font-weight="600"'))
-        out += [f'<rect x="{34 + i * 16}" y="{y}" width="12" height="12" rx="3" fill="{t["border"]}"/>' for i in (0, 1)]
-        out += [f'<rect x="{34.6 + i * 16}" y="{y + .6}" width="10.8" height="10.8" rx="2.6" fill="none" stroke="{t["border"]}" stroke-width="1.2"/>'
-                for i in (2, 3)]
-    return "".join(out) + f'<rect class="a climb" x="66" y="4" width="12" height="12" rx="3" fill="{t["accent"]}"/>'
-
-
-def voice(t):
-    """Someone speaking"""
-    heights = (10, 18, 30, 22, 40, 52, 34, 46, 26, 36, 20, 12)
-    return "".join(
-        f'<rect class="bar p" style="animation-delay:{-(i * 37 % 15) / 10}s;animation-duration:{1.2 + (i * 5 % 7) / 10:.1f}s" '
-        f'x="{11 + i * 7.2:.1f}" y="{28 - n / 2}" width="3.6" height="{n}" rx="1.8" fill="{t["accent"] if 3 < i < 9 else t["muted"]}"/>'
-        for i, n in enumerate(heights))
-
-
-def verify(t):
-    """Three changes are checked. The second one fails and is done again."""
-    out = []
-    for r, (width, when) in enumerate(((46, "pop"), (34, "late"), (54, "last"))):
-        y = 10 + r * 18
-        out.append(f'<rect x="16" y="{y - 3}" width="{width}" height="6" rx="3" fill="{t["border"]}"/>')
-        out.append(f'<path class="a p {when}" d="M82 {y}l3.5 3.5l7 -7.5" stroke="{t["accent"]}"/>')
-    out.append(f'<path class="a no" opacity="0" d="M83.5 24.5l7 7M90.5 24.5l-7 7" stroke="{t["muted"]}"/>')
-    return f'<g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{"".join(out)}</g>'
-
-
-def price(t):
-    """A stock's price"""
-    return (f'<path d="M10 52H94" stroke="{t["border"]}" stroke-width="1.6" stroke-linecap="round"/>'
-            f'<path class="a draw" d="M11 43L22 37L32 40L44 27L55 31L67 17L77 21L90 8" fill="none" stroke="{t["accent"]}" '
-            f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/>'
-            f'<circle class="a p end" cx="90" cy="8" r="3.6" fill="{t["accent"]}"/>')
-
-
-# key: picture, seconds into its loop, name, note (a win is amber), two lines, tools, then the phone's name, note and three lines
-PROJECTS = {
-    "careerwise": (counties, 0, "CareerWise", "Winner, JPMC Code for Good 2025", True,
-                   ("Economic mobility scores for Metro Atlanta's", "10 counties, built for the nonprofit CareerRise."), "React, TypeScript, Supabase",
-                   "CareerWise", "Winner, Code for Good '25", ("Economic mobility scores", "for Metro Atlanta's", "10 counties.")),
-    "checkpoint": (unlock, 2, "Checkpoint", "1st place, Lovable x BDAA 2025", True,
-                   ("Locks distracting apps until you tap", "a real-world checkpoint."), "React Native, Supabase",
-                   "Checkpoint", "1st place, Lovable '25", ("Locks distracting apps", "until you tap a", "real-world checkpoint.")),
-    "campnotes": (tiers, 4, "Camp Notes", "Live at campnotes.lol", False,
-                  ("League of Legends stats site for junglers:", "tier lists counted from real games."), "Next.js, TypeScript, Riot API",
-                  "Camp Notes", "Live at campnotes.lol", ("Jungle tier lists for", "League of Legends, counted", "from real games.")),
-    "speech-emotion": (voice, 0, "Speech Emotion Recognition", "Neural networks challenge", False,
-                       ("Names the emotion in a voice", "it has never heard."), "PyTorch, Python",
-                       "Speech Emotion", "Neural networks challenge", ("Names the emotion", "in a voice it has", "never heard.")),
-    "splitpatch": (verify, 1, "SplitPatch", "DevHacks '26, Riot Games track", False,
-                   ("An agentic workflow that automates", "League of Legends balance patches."), "Claude API, Python",
-                   "SplitPatch", "DevHacks '26, Riot Games", ("An agentic workflow that", "automates League of", "Legends balance patches.")),
-    "botbroker": (price, 3, "BotBroker", "Ohio State capstone project", False,
-                  ("An AI agent that suggests whether to buy", "a tech stock, and how much."), "RAG, Claude API, Flask",
-                  "BotBroker", "Ohio State capstone", ("An AI agent that suggests", "whether to buy a tech", "stock, and how much.")),
-}
-
-
-# Where each picture's drawing starts, so it can line up with the words under it on phones
-STARTS = {counties: 30.8, unlock: 22.2, tiers: 20, voice: 11, verify: 13, price: 9.2}
-
-
-def project(t, key, phone=False):
-    picture, ahead, name, note, win, words, stack, *small = PROJECTS[key]
-    right = list(PROJECTS).index(key) % 2                # which side of its row it stands on
-    half, w, h, pad = (4, 176, 186, 14) if phone else (7, 413, 160, 22)
-    if phone:
-        name, note, words = small
-    title = f"{PROJECTS[key][2]}. {PROJECTS[key][3]}. {' '.join(PROJECTS[key][5])} {stack}."
-    css = CARD_MOTION + (f".a{{animation-delay:-{ahead}s}}" if ahead else "")
-    ink = t["accent"] if win else t["muted"]
-    parts = [motion(css), frame(t, w, h, 12)]
-    if phone:
-        parts += [f'<g transform="translate({pad - STARTS[picture]} 13)">{picture(t)}</g>',
-                  text(pad, 92, 14, t["text"], name, ' font-weight="600"'), text(pad, 109, 11, ink, note),
-                  *(text(pad, 132 + i * 16, 11.5, t["body"], line) for i, line in enumerate(words))]
-    else:
-        ax, ay = w - pad - 9, h - 31
-        parts += [f'<g transform="translate({w - pad - 96} 18)">{picture(t)}</g>',
-                  text(pad, 37, 16, t["text"], name, ' font-weight="600"'), text(pad, 57, 12.5, ink, note),
-                  *(text(pad, 90 + i * 20, 14, t["body"], line) for i, line in enumerate(words)),
-                  text(pad, h - 20, 12.5, t["muted"], stack),
-                  f'<path d="M{ax} {ay + 9}L{ax + 8} {ay + 1}M{ax + 1.5} {ay + 1}H{ax + 8}V{ay + 7.5}" fill="none" stroke="{t["muted"]}" '
-                  f'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>']
-    body = "\n".join(parts)
-    return svg(w + half, h + 2 * half, f'<g transform="translate({half if right else 0} 0)">{body}</g>', title)
-
-
 # ── Tools ─────────────────────────────────────────────────────────────────────
 # Four rows of five, grouped like my resume. All 29 was too long and ten was too few. Only tools my projects or jobs use.
 # Logos are Simple Icons (CC0), saved in scripts/icons; the ones in GLYPHS are Lucide line icons.
@@ -349,9 +212,6 @@ def main():
                  "hero-phone": hero(theme, phone=True), "tools-phone": tools(theme, phone=True)}
         for i, (key, (words, width)) in enumerate(BUTTONS.items()):
             cards[f"button-{key}"] = button(theme, words, width, filled=i == 0)
-        for key in PROJECTS:
-            cards[f"project-{key}"] = project(theme, key)
-            cards[f"project-{key}-phone"] = project(theme, key, phone=True)
         for card, drawing in cards.items():
             (ASSETS / f"{card}-{name}.svg").write_text(drawing, encoding="utf-8")
     print(f"Wrote {len(cards) * len(THEMES)} cards to {ASSETS}")

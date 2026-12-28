@@ -11,24 +11,34 @@
 
 ### Projects
 
-<!-- No spaces between the cards: two halves only fit side by side without one. -->
-<p><a href="https://kimcaleb.com/projects"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-careerwise-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-careerwise-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-careerwise-dark.svg"><img alt="CareerWise. Winner, JPMC Code for Good 2025. Economic mobility scores for Metro Atlanta's 10 counties, built for the nonprofit CareerRise. React, TypeScript, Supabase." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-careerwise-light.svg" width="50%" align="top"></picture></a><!--
---><a href="https://devpost.com/software/c-a7g4z0"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-checkpoint-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-checkpoint-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-checkpoint-dark.svg"><img alt="Checkpoint. 1st place, Lovable x BDAA 2025. Locks distracting apps until you tap a real-world checkpoint. React Native, Supabase." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-checkpoint-light.svg" width="50%" align="top"></picture></a><!--
---><a href="https://www.campnotes.lol"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-campnotes-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-campnotes-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-campnotes-dark.svg"><img alt="Camp Notes. Live at campnotes.lol. League of Legends stats site for junglers: tier lists counted from real games. Next.js, TypeScript, Riot API." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-campnotes-light.svg" width="50%" align="top"></picture></a><!--
---><a href="https://kimcaleb.com/projects/speech-emotion"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-speech-emotion-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-speech-emotion-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-speech-emotion-dark.svg"><img alt="Speech Emotion Recognition. Neural networks challenge. Names the emotion in a voice it has never heard. PyTorch, Python." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-speech-emotion-light.svg" width="50%" align="top"></picture></a><!--
---><a href="https://github.com/CalebKim21324/SplitPatch"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-splitpatch-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-splitpatch-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-splitpatch-dark.svg"><img alt="SplitPatch. DevHacks '26, Riot Games track. An agentic workflow that automates League of Legends balance patches. Claude API, Python." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-splitpatch-light.svg" width="50%" align="top"></picture></a><!--
---><a href="https://kimcaleb.com/projects/botbroker"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-botbroker-phone-dark.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-botbroker-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-botbroker-dark.svg"><img alt="BotBroker. Ohio State capstone project. An AI agent that suggests whether to buy a tech stock, and how much. RAG, Claude API, Flask." src="https://raw.githubusercontent.com/CalebKim21324/CalebKim21324/main/assets/project-botbroker-light.svg" width="50%" align="top"></picture></a></p>
+<table>
+  <tr>
+    <td width="240"><b><a href="https://kimcaleb.com/projects">CareerWise</a></b><br><sub>Winner, JPMC Code for Good 2025</sub></td>
+    <td width="600">Economic mobility scores for Metro Atlanta's 10 counties, built for the nonprofit CareerRise.<br><sub>React, TypeScript, Supabase</sub></td>
+  </tr>
+  <tr>
+    <td width="240"><b><a href="https://devpost.com/software/c-a7g4z0">Checkpoint</a></b><br><sub>1st place, Lovable x BDAA 2025</sub></td>
+    <td width="600">Locks distracting apps until you tap a real-world checkpoint.<br><sub>React Native, Supabase</sub></td>
+  </tr>
+  <tr>
+    <td width="240"><b><a href="https://kimcaleb.com/projects/campnotes">Camp Notes</a></b><br><sub>Live at <a href="https://www.campnotes.lol">campnotes.lol</a></sub></td>
+    <td width="600">League of Legends stats site for junglers: tier lists counted from real games.<br><sub>Next.js, TypeScript, Riot API</sub></td>
+  </tr>
+  <tr>
+    <td width="240"><b><a href="https://kimcaleb.com/projects/speech-emotion">Speech Emotion Recognition</a></b><br><sub>Neural networks challenge</sub></td>
+    <td width="600">Names the emotion in a voice it has never heard.<br><sub>PyTorch, Python</sub></td>
+  </tr>
+  <tr>
+    <td width="240"><b><a href="https://kimcaleb.com/projects/splitpatch">SplitPatch</a></b><br><sub>DevHacks '26, Riot Games track, <a href="https://github.com/CalebKim21324/SplitPatch">code</a></sub></td>
+    <td width="600">An agentic workflow that automates League of Legends balance patches.<br><sub>Claude API, Python</sub></td>
+  </tr>
+  <tr>
+    <td width="240"><b><a href="https://kimcaleb.com/projects/botbroker">BotBroker</a></b><br><sub>Ohio State capstone project</sub></td>
+    <td width="600">An AI agent that suggests whether to buy a tech stock, and how much.<br><sub>RAG, Claude API, Flask</sub></td>
+  </tr>
+</table>
 
-<details>
-<summary>More projects</summary>
-
-- **[Inae](https://inae-alpha.vercel.app/demo)**: the life hub I use every day, under a sky drawn at the real minute ([code](https://github.com/CalebKim21324/inae))
-- **Daily Devotional Bot**: keeps a Discord group reading the Bible every day
-- **[Rhythm Todo App](https://www.figma.com/proto/eKeVegVjxIxTqInzRwhu4G/CoolTech-Project---App-to-help-organize?node-id=153-6&starting-point-node-id=153%3A6)**: an Android productivity app, prototyped in Figma
-- **Buckeye Fitness**: workout and meal plans, built around Ohio State's gyms
-- **[Weather App](https://github.com/CalebKim21324/Weather-App)**: current conditions for any city, with a photo
-
-</details>
+<sub>More at [kimcaleb.com/projects](https://kimcaleb.com/projects).</sub>
 
 ### Tools
 
