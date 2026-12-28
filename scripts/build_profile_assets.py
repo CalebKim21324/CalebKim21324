@@ -2,7 +2,7 @@
 
 Every card is written twice, for GitHub's dark and light themes:
   hero            the same words as the hero on the site, beside the CK logo
-  tools           the tools I use, in the four groups of my resume
+  tools           the tools I use, as colored badges
   button-<name>   the links under the hero
 The hero and tools also come as hero-phone and tools-phone, because the wide ones shrink too far to read there.
 
@@ -29,8 +29,6 @@ THEMES = {
 
 # GitHub's own fonts, so the cards read like the rest of the page. The name alone is an outline (see NAME).
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
-
-MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
 WIDTH = 840   # about how wide GitHub shows a profile README, so text appears at its real size
 PHONE = 360   # and on a phone
@@ -133,76 +131,70 @@ def button(t, words, width, filled):
 
 
 # ── Tools ─────────────────────────────────────────────────────────────────────
-# Four rows of five, grouped like my resume. All 29 was too long and ten was too few. Only tools my projects or jobs use.
-# Logos are Simple Icons (CC0), saved in scripts/icons; the ones in GLYPHS are Lucide line icons.
-GLYPHS = {
-    "sparkles": '<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5'
-                'l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58'
-                'a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/>',
+# Colored badges in one block, with no categories. Only tools my projects or jobs use, in an order that keeps two similar
+# colors apart. Colors are the brands' own, some a little darker so the words are easy to read.
+# Logos are Simple Icons (CC0) in scripts/icons; the ones in LINES are Lucide line icons (ISC).
+LINES = {
+    "agents": '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+    "rag": '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/>',
     "sql": '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
 }
+# name, its width at font size 1 (Segoe UI Semibold), logo, badge color, ink
 TOOLS = [
-    ("AI", [("Claude API", "claude", "#D97757"), ("Claude Code", "claude", "#D97757"), ("AI agents", "sparkles", None),
-            ("RAG", "sparkles", None), ("PyTorch", "pytorch", "#EE4C2C")]),
-    ("LANGUAGES", [("TypeScript", "typescript", "#3178C6"), ("Python", "python", "#3776AB"),
-                   ("JavaScript", "javascript", "#F7DF1E"), ("C++", "cplusplus", "#00599C"), ("SQL", "sql", None)]),
-    ("FRAMEWORKS", [("React", "react", "#61DAFB"), ("Next.js", "nextdotjs", "#000000"), ("React Native", "react", "#61DAFB"),
-                    ("Node.js", "nodedotjs", "#5FA04E"), ("Flask", "flask", "#3BABC3")]),
-    ("DATA &amp; DEVOPS", [("Supabase", "supabase", "#3FCF8E"), ("PostgreSQL", "postgresql", "#4169E1"),
-                           ("DuckDB", "duckdb", "#FFF000"), ("AWS", "amazonwebservices", "#FF9900"), ("Git", "git", "#F03C2E")]),
+    ("Claude API", 4.92, "claude", "#BA5936", "#ffffff"),
+    ("TypeScript", 4.79, "typescript", "#2F74C0", "#ffffff"),
+    ("React", 2.50, "react", "#20232A", "#61DAFB"),
+    ("AI agents", 4.25, "agents", "#B45309", "#ffffff"),
+    ("Python", 3.21, "python", "#3776AB", "#ffffff"),
+    ("Next.js", 3.09, "nextdotjs", "#000000", "#ffffff"),
+    ("Supabase", 4.32, "supabase", "#3FCF8E", "#18181b"),
+    ("RAG", 1.99, "rag", "#0F766E", "#ffffff"),
+    ("JavaScript", 4.55, "javascript", "#F7DF1E", "#18181b"),
+    ("Claude Code", 5.73, "claudecode", "#BA5936", "#ffffff"),
+    ("PostgreSQL", 5.26, "postgresql", "#4169E1", "#ffffff"),
+    ("AWS", 2.18, "amazonwebservices", "#232F3E", "#FF9900"),
+    ("PyTorch", 3.66, "pytorch", "#D83A1B", "#ffffff"),
+    ("React Native", 5.72, "react", "#087EA4", "#ffffff"),
+    ("Node.js", 3.43, "nodedotjs", "#3A7D2C", "#ffffff"),
+    ("DuckDB", 3.61, "duckdb", "#FFF000", "#18181b"),
+    ("SQL", 1.79, "sql", "#475569", "#ffffff"),
+    ("Git", 1.32, "git", "#D93425", "#ffffff"),
+    ("C++", 2.00, "cplusplus", "#00599C", "#ffffff"),
+    ("Flask", 2.23, "flask", "#1F7A8C", "#ffffff"),
 ]
 
 
-def logo_path(name):
-    """The single <path d> of a Simple Icons SVG."""
-    source = (HERE / "icons" / f"{name}.svg").read_text(encoding="utf-8")
-    return source.split(' d="', 1)[1].split('"', 1)[0]
-
-
-def readable(colour, t):
-    """Brand colour, adjusted so it stays visible on this theme's background."""
-    r, g, b = (int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5))
-    lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
-    if t is THEMES["dark"] and lum < 0.12:
-        return t["text"]                       # black logos (Next.js) go white
-    if t is THEMES["light"] and lum > 0.6:      # pale logos (React, JavaScript, DuckDB) darken on white
-        return "#{:02x}{:02x}{:02x}".format(*(round(c * 255 * 0.6 / lum) for c in (r, g, b)))
-    return colour
-
-
-def tool(t, x, y, name, mark, colour, size, icon):
-    """One logo and its name. No colour means a line icon in the accent colour."""
-    if mark in GLYPHS:
-        drawing = (f' fill="none" stroke="{t["accent"] if mark == "sparkles" else t["muted"]}" stroke-width="2" '
-                   f'stroke-linecap="round" stroke-linejoin="round">{GLYPHS[mark]}')
+def badge(x, y, width, size, icon, gap, h, item, dark):
+    name, em, mark, fill, ink = item
+    left = x + (width - icon - gap - em * size) / 2
+    if mark in LINES:
+        logo = f'<g fill="none" stroke="{ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{LINES[mark]}</g>'
     else:
-        drawing = f'><path fill="{readable(colour, t)}" d="{logo_path(mark)}"/>'
-    return (f'<svg x="{x:.1f}" y="{y - icon / 2 - size * 0.35:.1f}" width="{icon}" height="{icon}" viewBox="0 0 24 24"{drawing}</svg>'
-            + text(f"{x + icon + 9:.1f}", y, size, t["body"], name))
+        source = (HERE / "icons" / f"{mark}.svg").read_text(encoding="utf-8")
+        path = source.split(' d="', 1)[1].split('"', 1)[0]
+        logo = f'<path fill="{ink}" d="{path}"/>'
+    # Black and navy badges need an edge to show on GitHub's dark page
+    edge = ' stroke="#3f3f46"' if dark and fill in ("#000000", "#20232A", "#232F3E") else ""
+    return (f'<rect x="{x + .5:.1f}" y="{y + .5}" width="{width - 1:.1f}" height="{h - 1}" rx="6" fill="{fill}"{edge}/>'
+            f'<svg x="{left:.1f}" y="{y + (h - icon) / 2:.1f}" width="{icon}" height="{icon}" viewBox="0 0 24 24">{logo}</svg>'
+            + text(f"{left + icon + gap:.1f}", f"{y + h / 2 + size * .36:.1f}", size, ink, name, ' font-weight="600"'))
 
 
 def tools(t, phone=False):
-    label = lambda x, y, size, words: text(x, y, size, t["muted"], words, ' font-weight="600" letter-spacing="1.2"').replace(SANS, MONO)
-    parts = []
-    if phone:                                  # each label over its tools, three to a line
-        w, pad, block = PHONE, 22, 92
-        h = len(TOOLS) * block + 18
-        for g, (group, items) in enumerate(TOOLS):
-            top = 34 + g * block
-            parts.append(label(pad, top, 10.5, group))
-            for i, item in enumerate(items):
-                parts.append(tool(t, pad + (i % 3) * 110, top + 27 + (i // 3) * 26, *item, size=13, icon=14))
-    else:                                      # each label beside its tools
-        w, pad, first, pitch = WIDTH, 36, 176, 36
-        h = len(TOOLS) * pitch + 32
-        for g, (group, items) in enumerate(TOOLS):
-            y = 39 + g * pitch
-            parts.append(label(pad, y, 11, group))
-            for i, item in enumerate(items):
-                parts.append(tool(t, first + i * (w - pad - first + 14) / 5, y, *item, size=14, icon=16))
-    names = "; ".join(f"{group.replace('&amp;', 'and').capitalize().replace('Ai', 'AI').replace('devops', 'DevOps')}: "
-                      + ", ".join(name for name, _, _ in items) for group, items in TOOLS)
-    return svg(w, h, "\n".join([frame(t, w, h), *parts]), f"Tools. {names}.")
+    # `rows` is how many badges each line holds. A line's badges share its spare room, so both edges line up with the table.
+    w, rows, size, icon, gap, h, space = ((PHONE, (3, 3, 3, 2, 3, 2, 4), 13, 14, 7, 32, 7) if phone
+                                          else (WIDTH, (7, 6, 7), 13.5, 15, 8, 34, 8))
+    assert sum(rows) == len(TOOLS), "change `rows` when the tools change"
+    parts, items = [], iter(TOOLS)
+    for r, count in enumerate(rows):
+        line = [next(items) for _ in range(count)]
+        inner = [icon + gap + item[1] * size for item in line]
+        padding = (w - space * (count - 1) - sum(inner)) / count
+        x = 0
+        for item, width in zip(line, inner):
+            parts.append(badge(x, r * (h + space), width + padding, size, icon, gap, h, item, t is THEMES["dark"]))
+            x += width + padding + space
+    return svg(w, len(rows) * (h + space) - space, "\n".join(parts), f"Tools: {', '.join(item[0] for item in TOOLS)}.")
 
 
 def main():
