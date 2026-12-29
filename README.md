@@ -17,7 +17,7 @@
     <td width="600">Economic mobility scores for Metro Atlanta's 10 counties, built for the nonprofit CareerRise.<br><sub>React, TypeScript, Supabase</sub></td>
   </tr>
   <tr>
-    <td width="240"><b><a href="https://devpost.com/software/c-a7g4z0">Checkpoint</a></b><br><sub>1st place, Lovable x BDAA 2025</sub></td>
+    <td width="240"><b><a href="https://devpost.com/software/c-a7g4z0">Chkpnt</a></b><br><sub>1st place, Lovable x BDAA 2025</sub></td>
     <td width="600">Locks distracting apps until you tap a real-world checkpoint.<br><sub>React Native, Supabase</sub></td>
   </tr>
   <tr>
