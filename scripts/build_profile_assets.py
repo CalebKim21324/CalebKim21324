@@ -131,13 +131,15 @@ def button(t, words, width, filled):
 
 
 # ── Tools ─────────────────────────────────────────────────────────────────────
-# Colored badges in one block, with no categories. Only tools my projects or jobs use, in an order that keeps two similar
-# colors apart. Colors are the brands' own, some a little darker so the words are easy to read.
+# Colored badges in one block, with no category names. Only tools my projects or jobs use. On a computer each row leans one
+# way (the main ones, AI and data, web, shipping and work), shuffled inside so similar colors stay apart. Leave out what
+# another badge covers (HTML/CSS, JavaScript, SQL, Git, NumPy): 39 badges was too many to read. Colors are the brands' own, some a little darker so the words are easy to read.
 # Logos are Simple Icons (CC0) in scripts/icons; the ones in LINES are Lucide line icons (ISC).
 LINES = {
     "agents": '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
     "rag": '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/>',
     "sql": '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+    "ticket": '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
 }
 # name, its width at font size 1 (Segoe UI Semibold), logo, badge color, ink
 TOOLS = [
@@ -149,18 +151,26 @@ TOOLS = [
     ("Next.js", 3.09, "nextdotjs", "#000000", "#ffffff"),
     ("Supabase", 4.32, "supabase", "#3FCF8E", "#18181b"),
     ("RAG", 1.99, "rag", "#0F766E", "#ffffff"),
-    ("JavaScript", 4.55, "javascript", "#F7DF1E", "#18181b"),
-    ("Claude Code", 5.73, "claudecode", "#BA5936", "#ffffff"),
-    ("PostgreSQL", 5.26, "postgresql", "#4169E1", "#ffffff"),
-    ("AWS", 2.18, "amazonwebservices", "#232F3E", "#FF9900"),
     ("PyTorch", 3.66, "pytorch", "#D83A1B", "#ffffff"),
+    ("PostgreSQL", 5.26, "postgresql", "#4169E1", "#ffffff"),
+    ("Claude Code", 5.73, "claudecode", "#BA5936", "#ffffff"),
+    ("DuckDB", 3.61, "duckdb", "#FFF000", "#18181b"),
+    ("pandas", 3.26, "pandas", "#150458", "#ffffff"),
+    ("scikit-learn", 4.98, "scikitlearn", "#F7931E", "#18181b"),
     ("React Native", 5.72, "react", "#087EA4", "#ffffff"),
     ("Node.js", 3.43, "nodedotjs", "#3A7D2C", "#ffffff"),
-    ("DuckDB", 3.61, "duckdb", "#FFF000", "#18181b"),
-    ("SQL", 1.79, "sql", "#475569", "#ffffff"),
-    ("Git", 1.32, "git", "#D93425", "#ffffff"),
-    ("C++", 2.00, "cplusplus", "#00599C", "#ffffff"),
+    ("Tailwind CSS", 5.78, "tailwindcss", "#22BFDA", "#18181b"),
     ("Flask", 2.23, "flask", "#1F7A8C", "#ffffff"),
+    ("Vercel", 2.80, "vercel", "#000000", "#ffffff"),
+    ("FastAPI", 3.36, "fastapi", "#00796B", "#ffffff"),
+    ("C++", 2.00, "cplusplus", "#00599C", "#ffffff"),
+    ("AWS", 2.18, "amazonwebservices", "#232F3E", "#FF9900"),
+    ("GitHub Actions", 6.89, "githubactions", "#1F6FD6", "#ffffff"),
+    ("Figma", 2.77, "figma", "#1E1E1E", "#FF7262"),
+    ("pytest", 2.79, "pytest", "#0A9EDC", "#18181b"),
+    ("ServiceNow", 5.33, "ticket", "#62D84E", "#18181b"),
+    ("Sentry", 2.90, "sentry", "#362D59", "#ffffff"),
+    ("SAP", 1.80, "sap", "#0075BE", "#ffffff"),
 ]
 
 
@@ -173,8 +183,8 @@ def badge(x, y, width, size, icon, gap, h, item, dark):
         source = (HERE / "icons" / f"{mark}.svg").read_text(encoding="utf-8")
         path = source.split(' d="', 1)[1].split('"', 1)[0]
         logo = f'<path fill="{ink}" d="{path}"/>'
-    # Black and navy badges need an edge to show on GitHub's dark page
-    edge = ' stroke="#3f3f46"' if dark and fill in ("#000000", "#20232A", "#232F3E") else ""
+    # The darkest badges need an edge to show on GitHub's dark page
+    edge = ' stroke="#3f3f46"' if dark and fill in ("#000000", "#20232A", "#232F3E", "#150458", "#1E1E1E", "#362D59") else ""
     return (f'<rect x="{x + .5:.1f}" y="{y + .5}" width="{width - 1:.1f}" height="{h - 1}" rx="6" fill="{fill}"{edge}/>'
             f'<svg x="{left:.1f}" y="{y + (h - icon) / 2:.1f}" width="{icon}" height="{icon}" viewBox="0 0 24 24">{logo}</svg>'
             + text(f"{left + icon + gap:.1f}", f"{y + h / 2 + size * .36:.1f}", size, ink, name, ' font-weight="600"'))
@@ -182,8 +192,8 @@ def badge(x, y, width, size, icon, gap, h, item, dark):
 
 def tools(t, phone=False):
     # `rows` is how many badges each line holds. A line's badges share its spare room, so both edges line up with the table.
-    w, rows, size, icon, gap, h, space = ((PHONE, (3, 3, 3, 2, 3, 2, 4), 13, 14, 7, 32, 7) if phone
-                                          else (WIDTH, (7, 6, 7), 13.5, 15, 8, 34, 8))
+    w, rows, size, icon, gap, h, space = ((PHONE, (3,) * 8 + (4,), 13, 14, 7, 32, 7) if phone
+                                          else (WIDTH, (7, 7, 7, 7), 13.5, 15, 8, 34, 8))
     assert sum(rows) == len(TOOLS), "change `rows` when the tools change"
     parts, items = [], iter(TOOLS)
     for r, count in enumerate(rows):
