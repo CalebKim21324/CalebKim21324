@@ -22,7 +22,7 @@
   </tr>
   <tr>
     <td width="240"><b><a href="https://kimcaleb.com/projects/campnotes">Camp Notes</a></b><br><sub>Live at <a href="https://www.campnotes.lol">campnotes.lol</a></sub></td>
-    <td width="600">League of Legends site for junglers: tier lists from real games, and an AI that answers questions.<br><sub>RAG, Claude API, Next.js</sub></td>
+    <td width="600">League of Legends site for junglers: tier lists from real games, and an AI you can ask.<br><sub>RAG, Claude API, Next.js</sub></td>
   </tr>
   <tr>
     <td width="240"><b><a href="https://kimcaleb.com/projects/cilas">Cilas</a></b><br><sub>Vertical AI MVP, <a href="https://github.com/CalebKim21324/cilas">code</a></sub></td>
