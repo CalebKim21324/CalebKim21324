@@ -17,12 +17,16 @@
     <td width="600">Economic mobility scores for Metro Atlanta's 10 counties, built for the nonprofit CareerRise.<br><sub>React, TypeScript, Supabase</sub></td>
   </tr>
   <tr>
-    <td width="240"><b><a href="https://devpost.com/software/c-a7g4z0">Chkpnt</a></b><br><sub>1st place, Lovable x BDAA 2025</sub></td>
+    <td width="240"><b><a href="https://devpost.com/software/c-a7g4z0">Chkpnt</a></b><br><sub>Winner, Lovable x BDAA 2025</sub></td>
     <td width="600">Locks distracting apps until you tap a real-world checkpoint.<br><sub>React Native, Supabase</sub></td>
   </tr>
   <tr>
     <td width="240"><b><a href="https://kimcaleb.com/projects/campnotes">Camp Notes</a></b><br><sub>Live at <a href="https://www.campnotes.lol">campnotes.lol</a></sub></td>
-    <td width="600">League of Legends stats site for junglers: tier lists counted from real games.<br><sub>Next.js, TypeScript, Riot API</sub></td>
+    <td width="600">League of Legends site for junglers: tier lists from real games, and an AI that answers questions.<br><sub>RAG, Claude API, Next.js</sub></td>
+  </tr>
+  <tr>
+    <td width="240"><b><a href="https://kimcaleb.com/projects/cilas">Cilas</a></b><br><sub>Vertical AI MVP, <a href="https://github.com/CalebKim21324/cilas">code</a></sub></td>
+    <td width="600">Forecasts no-shows at physical therapy clinics, and says who to call first. Synthetic data.<br><sub>Machine learning, Python, Next.js</sub></td>
   </tr>
   <tr>
     <td width="240"><b><a href="https://kimcaleb.com/projects/speech-emotion">Speech Emotion Recognition</a></b><br><sub>Neural networks challenge</sub></td>
